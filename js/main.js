@@ -9,6 +9,21 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // ---------- Hero: the name fills the full width of the grid ----------
+  // Measure the widest line at 100px, then scale so it matches the heading width.
+  const name = document.querySelector('[data-fit]');
+  if (name) {
+    const fit = () => {
+      name.style.fontSize = '100px';
+      const widest = Math.max(...[...name.querySelectorAll('.line')].map((l) => l.getBoundingClientRect().width));
+      if (widest) name.style.fontSize = `${Math.floor((100 * name.clientWidth) / widest * 10) / 10}px`;
+    };
+    fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+    let raf = 0;
+    window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
+  }
+
   // ---------- Gallery Slider ----------
   const track = document.getElementById('slider');
   const back = document.getElementById('arrow_back');

@@ -20,7 +20,7 @@ Every section of the page is a component in **Design Foundations › Website blo
 | Figma component | Code |
 |---|---|
 | Site / Nav | `.nav` (phone: Menu button + full-screen menu) |
-| Site / Hero | `.hero`, `.name` |
+| Site / Hero | `.hero`, `.name` ("digital designer." scaled to fill the grid width) |
 | Site / Selected Work + Project Card | `.work`, `.card` |
 | Site / More Work + Slider Card + Slider controls | `.more`, `.slider`, `#arrow_back`, `#arrow_forward` |
 | Site / About | `.about` |
@@ -30,7 +30,7 @@ The CSS custom properties at the top of `css/styles.css` mirror the Figma variab
 
 ## Design
 
-- **Colours:** off-white `#F6F4F0` and black `#111111`, with small accents: dark red `#6E1414` (full stops, ’26) and dark green `#1E3A2F` (About statement). The contact section is black. Placeholders in stone `#D3D1CC`, slate `#C9C5BE`, chalk `#E8E5DF`.
+- **Colours:** off-white `#F6F4F0` and black `#111111`, with small accents: dark red `#6E1414` (full stops, ’26) and dark green `#1E3A2F` (section labels). Placeholders in stone `#D3D1CC`, slate `#C9C5BE`, chalk `#E8E5DF`.
 - **Type:** Satoshi (headings, loaded from Fontshare) and DM Mono (everything else, bundled in `fonts/`).
 - **Grid:** 12 columns, 32px margins and gaps on desktop; 6 columns, 16px on phones (breakpoint 768px).
 
