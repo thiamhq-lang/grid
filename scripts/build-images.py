@@ -20,7 +20,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "images" / "originals"
 OUT = ROOT / "images"
-WIDTHS = [480, 960, 1440, 2000]
+WIDTHS = [600, 1200, 1800]
 WEBP_QUALITY = 72
 JPEG_QUALITY = 78
 

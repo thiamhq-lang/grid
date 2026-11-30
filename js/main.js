@@ -1,10 +1,36 @@
-// Nabeela — Portfolio
-// Behaviour comes from the annotations in the Figma file:
+// Nabeela Mohamed — Portfolio
+// Behaviour for the slider comes from the annotations in the Figma file:
 //   "arrow_back moves the slider one step back when applicable.
 //    arrow_forward moves the slider one step forward when applicable."
 //   "Cards scale and align to the layout grid. The controls make the cards snap to the grid."
 
+document.documentElement.classList.add('js');
+
 (() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ---------- Wordmark: fit "portfolio" to the full width of the grid ----------
+  // The word sits in an inline <span data-fit> inside the heading: measure the
+  // span at 100px, then scale the heading so the word fills the heading's width.
+  const fitTargets = document.querySelectorAll('[data-fit]');
+  const fit = () => {
+    fitTargets.forEach((word) => {
+      const heading = word.parentElement;
+      heading.style.fontSize = '100px';
+      const width = word.getBoundingClientRect().width;
+      if (width) heading.style.fontSize = `${Math.floor((100 * heading.clientWidth) / width * 10) / 10}px`;
+    });
+  };
+  if (fitTargets.length) {
+    fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+    let raf = 0;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(fit);
+    });
+  }
+
   // ---------- Gallery Slider ----------
   const track = document.getElementById('slider');
   const back = document.getElementById('arrow_back');
@@ -56,15 +82,44 @@
 
   // ---------- Navigation: phone menu ----------
   const button = document.getElementById('menu-btn');
-  const menu = document.getElementById('mobile-menu');
+  const menu = document.getElementById('menu');
+  const close = document.getElementById('menu-close');
 
-  if (button && menu) {
+  if (button && menu && close) {
     const setOpen = (open) => {
       button.setAttribute('aria-expanded', String(open));
-      button.textContent = open ? 'Close' : 'Menu';
       menu.hidden = !open;
+      document.body.style.overflow = open ? 'hidden' : '';
+      (open ? close : button).focus();
     };
-    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    button.addEventListener('click', () => setOpen(true));
+    close.addEventListener('click', () => setOpen(false));
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setOpen(false); });
+  }
+
+  // ---------- Local time in Gothenburg ----------
+  const clocks = document.querySelectorAll('[data-clock]');
+  if (clocks.length) {
+    const format = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit' });
+    const tick = () => clocks.forEach((el) => { el.textContent = format.format(new Date()); });
+    tick();
+    setInterval(tick, 15000);
+  }
+
+  // ---------- Year in the footer ----------
+  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  // ---------- Fade sections in as they scroll into view ----------
+  const reveal = document.querySelectorAll('[data-reveal]');
+  if (reveal.length && 'IntersectionObserver' in window && !reduceMotion.matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    reveal.forEach((el) => io.observe(el));
+  } else {
+    reveal.forEach((el) => el.classList.add('is-in'));
   }
 })();
