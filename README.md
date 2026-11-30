@@ -20,7 +20,7 @@ Every section of the page is a component in **Design Foundations › Website blo
 | Figma component | Code |
 |---|---|
 | Site / Nav | `.nav` (phone: Menu button + full-screen menu) |
-| Site / Hero | `.hero`, `.name` ("digital designer." scaled to fill the grid width) |
+| Site / Hero | `.hero`, `.name` |
 | Site / Selected Work + Project Card | `.work`, `.card` |
 | Site / More Work + Slider Card + Slider controls | `.more`, `.slider`, `#arrow_back`, `#arrow_forward` |
 | Site / About | `.about` |
@@ -36,7 +36,7 @@ The CSS custom properties at the top of `css/styles.css` mirror the Figma variab
 
 ## Behaviour (from the Figma annotations)
 
-- The slider arrows move one card at a time, snap to the grid and grey out at the ends. Arrow keys work when the slider has focus.
+- Slider cards are 4 of 12 columns on desktop and 4 of 6 on phones. The arrows move one card at a time, snap to the grid and grey out at the ends. Arrow keys work when the slider has focus.
 - On phones the arrows are hidden: swipe, or tap the far left or right of the slider to move one card.
 - Reduced motion is respected.
 

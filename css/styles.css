@@ -41,14 +41,15 @@
   --margin: 32px;    /* grid/margin */
   --gap: 32px;       /* grid/gap */
   --gap-lg: 80px;    /* grid/gap-lg */
-  --section: 160px;  /* space/section */
-  --t-display: clamp(72px, 11vw, 159px);   /* type/display */
-  --t-heading: clamp(64px, 8.89vw, 128px); /* type/heading */
-  --t-statement: clamp(28px, 3.33vw, 48px);/* type/statement */
-  --t-sub: clamp(22px, 2.22vw, 32px);      /* type/subheading */
-  --t-link-l: clamp(32px, 3.33vw, 48px);   /* type/link-l */
+  --section: 120px;  /* space/section */
+  --t-hero: clamp(72px, 12.2vw, 176px);    /* type/hero */
+  --t-display: clamp(56px, 7.78vw, 112px); /* type/display */
+  --t-heading: clamp(48px, 6.67vw, 96px);  /* site/heading */
+  --t-statement: clamp(24px, 2.5vw, 36px); /* type/statement */
+  --t-sub: clamp(20px, 1.67vw, 24px);      /* site/subheading */
+  --t-link-l: clamp(24px, 2.22vw, 32px);   /* site/link-l */
   --t-label: 13px;                         /* type/label */
-  --hero-h: 760px;
+  --hero-h: 560px;
 }
 
 /* Breakpoint = mobile */
@@ -58,14 +59,15 @@
     --margin: 16px;
     --gap: 16px;
     --gap-lg: 40px;
-    --section: 96px;
-    --t-display: min(72px, 19vw);
-    --t-heading: min(60px, 16vw);
-    --t-statement: 26px;
-    --t-sub: 24px;
-    --t-link-l: 32px;
+    --section: 72px;
+    --t-hero: min(64px, 17vw);
+    --t-display: min(56px, 15vw);
+    --t-heading: min(48px, 13vw);
+    --t-statement: 22px;
+    --t-sub: 20px;
+    --t-link-l: 24px;
     --t-label: 12px;
-    --hero-h: 380px;
+    --hero-h: 320px;
   }
 }
 
@@ -196,8 +198,8 @@ svg { display: block; }
 }
 .hero-bottom { display: flex; flex-direction: column; gap: var(--gap); }
 .name {
-  font-size: 19vw;     /* JS fits "designer." to the full grid width */
-  line-height: 0.82;
+  font-size: var(--t-hero);
+  line-height: 0.85;
   padding-bottom: 0.04em;
 }
 .name .line { display: block; width: max-content; }
@@ -216,17 +218,17 @@ svg { display: block; }
 .media.stone { background: var(--stone); }
 .media.slate { background: var(--slate); }
 .media.chalk { background: var(--chalk); }
-.card .media { height: clamp(320px, 38.9vw, 560px); }
+.card .media { height: clamp(260px, 29.2vw, 420px); }
 .meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 @media (max-width: 767px) {
   .card .media { height: auto; aspect-ratio: 4 / 3; }
 }
 
 /* ---------- Site / More Work: Gallery Slider + Slider controls ----------
-   Cards are 5 of 12 columns (4 of 6 on phones) and snap to the grid. */
+   Cards are 4 of 12 columns (4 of 6 on phones) and snap to the grid. */
 .more { display: flex; flex-direction: column; gap: var(--gap); }
 .slider {
-  --card: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 5 + 4 * var(--gap));
+  --card: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 4 + 3 * var(--gap));
   display: flex;
   gap: var(--gap);
   overflow-x: auto;

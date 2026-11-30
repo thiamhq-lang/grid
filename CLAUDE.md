@@ -20,12 +20,14 @@ Portfolio website for Nabeela Mohamed (digital design student, Yrgo). Plain HTML
   Placeholders: stone `#D3D1CC`, slate `#C9C5BE`, chalk `#E8E5DF`.
   Accents, kept small: dark red `#6E1414` for the full stops and ’26, dark green `#1E3A2F` for the ( section ) labels.
   Everything sits on off-white (no black or coloured sections). Placeholders stay grey. No big red or green blocks.
-- Breakpoint: desktop ≥ 768px (12 cols, margin 32, gap 32, gap-lg 80, section 160);
-  mobile < 768px (6 cols, margin 16, gap 16, gap-lg 40, section 96).
-- Hero: "digital designer." fills the grid width (Site/Hero, scaled to fit in code); the name sits under it in Site/Subheading.
-  Don't make the name itself huge.
-- Text styles (`Site/*`): Hero (fits width), Display 159/72, Heading 128/60, Statement 48/26, Subheading 32/24,
-  Link L 48/32, Label 13/12 uppercase. Headings Satoshi Black/Bold, everything else DM Mono.
+- Breakpoint: desktop ≥ 768px (12 cols, margin 32, gap 32, gap-lg 80, section 120);
+  mobile < 768px (6 cols, margin 16, gap 16, gap-lg 40, section 72).
+- Hero: "digital designer." (Site/Hero) with the name under it in Site/Subheading. Don't make the name itself huge.
+- Keep the scale moderate: Nabeela found full-width type and 128px headings too big.
+- Text styles (`Site/*`): Hero 176/64, Display 112/56, Heading 96/48, Statement 36/22, Subheading 24/20,
+  Link L 32/24, Label 13/12 uppercase. Headings Satoshi Black/Bold, everything else DM Mono.
+  Sizes come from the type/hero, type/display, site/heading, type/statement, site/subheading, site/link-l variables.
+- Project blocks 420 high on desktop; slider cards 4 of 12 columns (4 of 6 on phones).
   (In Figma the Site styles use Inter as a stand-in until Satoshi is switched on.)
 
 ## Conventions
