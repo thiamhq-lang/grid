@@ -7,9 +7,8 @@
 //    right of the slider to move one card."
 
 (() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
   // ---------- Gallery Slider ----------
+  // Smooth scrolling comes from CSS and is switched off for prefers-reduced-motion.
   const track = document.getElementById('slider');
   const back = document.getElementById('arrow_back');
   const forward = document.getElementById('arrow_forward');
@@ -23,14 +22,16 @@
     };
 
     // Grey out an arrow when there's nowhere left to go.
+    // aria-disabled (not the disabled attribute) so keyboard focus stays on the button.
+    const isOff = (button) => button.getAttribute('aria-disabled') === 'true';
     const update = () => {
       const max = track.scrollWidth - track.clientWidth - 2;
-      back.disabled = track.scrollLeft <= 2;
-      forward.disabled = track.scrollLeft >= max;
+      back.setAttribute('aria-disabled', String(track.scrollLeft <= 2));
+      forward.setAttribute('aria-disabled', String(track.scrollLeft >= max));
     };
 
-    back.addEventListener('click', () => track.scrollBy({ left: -step() }));
-    forward.addEventListener('click', () => track.scrollBy({ left: step() }));
+    back.addEventListener('click', () => { if (!isOff(back)) track.scrollBy({ left: -step() }); });
+    forward.addEventListener('click', () => { if (!isOff(forward)) track.scrollBy({ left: step() }); });
 
     // Phones: tap the far left or far right of the slider to move one card.
     const phone = window.matchMedia('(max-width: 767px)');
@@ -60,9 +61,13 @@
   const close = document.getElementById('menu-close');
 
   if (button && menu && close) {
+    // While the menu is open, everything behind it is inert,
+    // so keyboard focus and screen readers stay inside the menu.
+    const behind = [...document.body.children].filter((el) => el !== menu && el.tagName !== 'SCRIPT');
     const setOpen = (open) => {
       button.setAttribute('aria-expanded', String(open));
       menu.hidden = !open;
+      behind.forEach((el) => { el.inert = open; });
       document.body.style.overflow = open ? 'hidden' : '';
       (open ? close : button).focus();
     };
@@ -75,16 +80,4 @@
   // ---------- Year in the footer ----------
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  // ---------- Projects fade in as they scroll into view ----------
-  const reveal = document.querySelectorAll('[data-reveal]');
-  if (reveal.length && 'IntersectionObserver' in window && !reduceMotion.matches) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    reveal.forEach((el) => io.observe(el));
-  } else {
-    reveal.forEach((el) => el.classList.add('is-in'));
-  }
 })();
