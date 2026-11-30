@@ -30,7 +30,7 @@ The CSS custom properties at the top of `css/styles.css` mirror the Figma variab
 
 ## Design
 
-- **Colours:** black `#111111`, off-white `#F6F4F0`, dark green `#1E3A2F`, dark red `#6E1414`, stone `#D3D1CC`.
+- **Colours:** off-white `#F6F4F0` and black `#111111`. Placeholders in stone `#D3D1CC`, slate `#C9C5BE`, chalk `#E8E5DF`. Dark red `#6E1414` only as a small accent (the full stops, hovers).
 - **Type:** Satoshi (headings, loaded from Fontshare) and DM Mono (everything else, bundled in `fonts/`).
 - **Grid:** 12 columns, 32px margins and gaps on desktop; 6 columns, 16px on phones (breakpoint 768px).
 

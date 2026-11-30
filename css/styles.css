@@ -4,7 +4,7 @@
      Ready design › Website        → the page (desktop 1440, mobile 375)
      Design Foundations › Website blocks → the components below
    The custom properties mirror the Figma variables:
-     Color collection      → --black, --white, --green, --red, --stone, --fg-2, --line
+     Color collection      → --black, --white, --red, --stone, --slate, --chalk, --fg-2, --line
      Responsive collection → --cols, --margin, --gap, --gap-lg, --section, --t-*
    Desktop values are the defaults; the mobile breakpoint swaps them,
    just like switching the Breakpoint mode in Figma.
@@ -24,9 +24,10 @@
   /* Color — palette/* */
   --black: #111111;
   --white: #f6f4f0;
-  --green: #1e3a2f;
   --red: #6e1414;
   --stone: #d3d1cc;
+  --slate: #c9c5be;
+  --chalk: #e8e5df;
   --fg-2: rgba(17, 17, 17, 0.62);   /* text/secondary */
   --line: rgba(17, 17, 17, 0.18);   /* border/primary */
 
@@ -162,7 +163,7 @@ svg { display: block; }
   position: fixed; inset: 0; z-index: 40;
   display: flex; flex-direction: column; gap: 48px;
   padding: 20px 16px 32px;
-  background: var(--black); color: var(--white);
+  background: var(--white); color: var(--black);
 }
 .menu[hidden] { display: none; }
 .menu-top { display: flex; justify-content: space-between; align-items: center; }
@@ -204,14 +205,13 @@ svg { display: block; }
   margin-bottom: var(--gap-lg);
 }
 .head .heading { flex: 1 1 auto; min-width: 0; }
-.head .year { flex: none; color: var(--red); }
+.head .year { flex: none; color: var(--fg-2); }
 .projects { row-gap: var(--gap-lg); }
 .card { display: flex; flex-direction: column; gap: 16px; }
 .media { background: var(--stone); }
-.media.red { background: var(--red); }
-.media.green { background: var(--green); }
-.media.black { background: var(--black); }
 .media.stone { background: var(--stone); }
+.media.slate { background: var(--slate); }
+.media.chalk { background: var(--chalk); }
 .card .media { height: clamp(320px, 38.9vw, 560px); }
 .meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 @media (max-width: 767px) {
@@ -247,38 +247,31 @@ svg { display: block; }
 }
 
 /* ---------- Site / About ---------- */
-.about {
-  margin-top: var(--section);
-  padding-bottom: var(--section);
-  background: var(--green);
-  color: var(--white);
-}
+.about { padding-top: var(--section); }
 .about .row { row-gap: 24px; }
 .about .details { margin-top: var(--gap-lg); row-gap: var(--gap-lg); }
-.portrait { aspect-ratio: 4 / 5; background: rgba(246, 244, 240, 0.12); }
+.portrait { aspect-ratio: 4 / 5; background: var(--stone); }
 .lists { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 32px; align-content: start; }
 .lists div { display: flex; flex-direction: column; gap: 10px; }
-.lists dt { opacity: 0.6; }
+.lists dt { color: var(--fg-2); }
 @media (max-width: 1023px) {
   .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---------- Site / Contact (Link Rows + footer) ---------- */
-.contact {
-  background: var(--red);
-  color: var(--white);
-  padding-bottom: var(--margin);
-}
+.contact { padding-bottom: var(--margin); }
+.contact .display .dot { color: var(--red); }
 .contact .wrap { display: flex; flex-direction: column; gap: var(--gap-lg); }
-.rows { border-bottom: 1px solid rgba(246, 244, 240, 0.25); }
+.rows { border-bottom: 1px solid var(--line); }
 .rows a {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding-block: var(--gap);
-  border-top: 1px solid rgba(246, 244, 240, 0.25);
+  border-top: 1px solid var(--line);
   font-size: var(--t-link-l); line-height: 1.1;
 }
 .rows svg { width: 1em; height: 0.5em; }
-.foot { display: flex; justify-content: space-between; gap: 8px; opacity: 0.7; }
+.foot { display: flex; justify-content: space-between; gap: 8px; color: var(--fg-2); }
+.rows a:hover { color: var(--red); }
 .foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 @media (max-width: 767px) {
   .foot { flex-direction: column; }

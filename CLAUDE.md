@@ -16,8 +16,9 @@ Portfolio website for Nabeela Mohamed (digital design student, Yrgo). Plain HTML
 - Selected work uses colour-block placeholders until real images are added.
 
 ## Design tokens (mirror the Figma variables)
-- Colours: black `#111111`, off-white `#F6F4F0`, dark green `#1E3A2F`, dark red `#6E1414`, stone `#D3D1CC`,
-  secondary text 62% black, borders 18% black.
+- Colours: off-white `#F6F4F0` background, black `#111111` text, secondary text 62% black, borders 18% black.
+  Placeholders: stone `#D3D1CC`, slate `#C9C5BE`, chalk `#E8E5DF`.
+  Dark red `#6E1414` is a subtle accent only (full stops, hovers). Keep it subtle: no big red or green areas.
 - Breakpoint: desktop ≥ 768px (12 cols, margin 32, gap 32, gap-lg 80, section 160);
   mobile < 768px (6 cols, margin 16, gap 16, gap-lg 40, section 96).
 - Text styles (`Site/*`): Hero (fits width), Display 159/72, Heading 128/60, Statement 48/26, Subheading 32/24,
