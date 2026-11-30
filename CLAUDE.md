@@ -18,10 +18,12 @@ Portfolio website for Nabeela Mohamed (digital design student, Yrgo). Plain HTML
 ## Design tokens (mirror the Figma variables)
 - Colours: off-white `#F6F4F0` background, black `#111111` text, secondary text 62% black, borders 18% black.
   Placeholders: stone `#D3D1CC`, slate `#C9C5BE`, chalk `#E8E5DF`.
-  Dark red `#6E1414` is a subtle accent only (full stops, hovers). Keep it subtle: no big red or green areas.
+  Accents, kept small: dark red `#6E1414` for the full stops and ’26, dark green `#1E3A2F` for the About statement.
+  Contact/footer sits on black. Placeholders stay grey. No big red or green blocks.
 - Breakpoint: desktop ≥ 768px (12 cols, margin 32, gap 32, gap-lg 80, section 160);
   mobile < 768px (6 cols, margin 16, gap 16, gap-lg 40, section 96).
-- Text styles (`Site/*`): Hero (fits width), Display 159/72, Heading 128/60, Statement 48/26, Subheading 32/24,
+- Name is not oversized: Site/Hero = 128/60, one line on desktop.
+- Text styles (`Site/*`): Hero 128/60, Display 159/72, Heading 128/60, Statement 48/26, Subheading 32/24,
   Link L 48/32, Label 13/12 uppercase. Headings Satoshi Black/Bold, everything else DM Mono.
   (In Figma the Site styles use Inter as a stand-in until Satoshi is switched on.)
 

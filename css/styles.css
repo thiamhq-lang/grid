@@ -4,7 +4,7 @@
      Ready design › Website        → the page (desktop 1440, mobile 375)
      Design Foundations › Website blocks → the components below
    The custom properties mirror the Figma variables:
-     Color collection      → --black, --white, --red, --stone, --slate, --chalk, --fg-2, --line
+     Color collection      → --black, --white, --red, --green, --stone, --slate, --chalk, --fg-2, --line
      Responsive collection → --cols, --margin, --gap, --gap-lg, --section, --t-*
    Desktop values are the defaults; the mobile breakpoint swaps them,
    just like switching the Breakpoint mode in Figma.
@@ -25,6 +25,7 @@
   --black: #111111;
   --white: #f6f4f0;
   --red: #6e1414;
+  --green: #1e3a2f;
   --stone: #d3d1cc;
   --slate: #c9c5be;
   --chalk: #e8e5df;
@@ -47,7 +48,7 @@
   --t-sub: clamp(22px, 2.22vw, 32px);      /* type/subheading */
   --t-link-l: clamp(32px, 3.33vw, 48px);   /* type/link-l */
   --t-label: 13px;                         /* type/label */
-  --hero-h: 760px;
+  --hero-h: 600px;
 }
 
 /* Breakpoint = mobile */
@@ -64,7 +65,7 @@
     --t-sub: 24px;
     --t-link-l: 32px;
     --t-label: 12px;
-    --hero-h: 380px;
+    --hero-h: 340px;
   }
 }
 
@@ -192,11 +193,13 @@ svg { display: block; }
   .intro .i3 { display: none; }
 }
 .name {
-  font-size: 19vw;     /* JS fits "mohamed." to the full grid width */
-  line-height: 0.82;
+  font-size: var(--t-heading);   /* type/hero = 128 / 60 */
+  line-height: 0.9;
   padding-bottom: 0.04em;
 }
-.name .line { display: block; width: max-content; }
+@media (max-width: 767px) {
+  .name .line { display: block; }
+}
 .name .dot { color: var(--red); }
 
 /* ---------- Site / Selected Work ---------- */
@@ -205,7 +208,7 @@ svg { display: block; }
   margin-bottom: var(--gap-lg);
 }
 .head .heading { flex: 1 1 auto; min-width: 0; }
-.head .year { flex: none; color: var(--fg-2); }
+.head .year { flex: none; color: var(--red); }
 .projects { row-gap: var(--gap-lg); }
 .card { display: flex; flex-direction: column; gap: 16px; }
 .media { background: var(--stone); }
@@ -247,7 +250,8 @@ svg { display: block; }
 }
 
 /* ---------- Site / About ---------- */
-.about { padding-top: var(--section); }
+.about { padding-block: var(--section); }
+.about .statement { color: var(--green); }
 .about .row { row-gap: 24px; }
 .about .details { margin-top: var(--gap-lg); row-gap: var(--gap-lg); }
 .portrait { aspect-ratio: 4 / 5; background: var(--stone); }
@@ -259,19 +263,19 @@ svg { display: block; }
 }
 
 /* ---------- Site / Contact (Link Rows + footer) ---------- */
-.contact { padding-bottom: var(--margin); }
+.contact { padding-bottom: var(--margin); background: var(--black); color: var(--white); }
 .contact .display .dot { color: var(--red); }
 .contact .wrap { display: flex; flex-direction: column; gap: var(--gap-lg); }
-.rows { border-bottom: 1px solid var(--line); }
+.rows { border-bottom: 1px solid rgba(246, 244, 240, 0.25); }
 .rows a {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding-block: var(--gap);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(246, 244, 240, 0.25);
   font-size: var(--t-link-l); line-height: 1.1;
 }
 .rows svg { width: 1em; height: 0.5em; }
-.foot { display: flex; justify-content: space-between; gap: 8px; color: var(--fg-2); }
-.rows a:hover { color: var(--red); }
+.foot { display: flex; justify-content: space-between; gap: 8px; color: rgba(246, 244, 240, 0.6); }
+.rows a:hover, .foot a:hover { color: var(--white); opacity: 0.75; }
 .foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 @media (max-width: 767px) {
   .foot { flex-direction: column; }
