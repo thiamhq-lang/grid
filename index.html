@@ -3,27 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nabeela Mohamed — Digital Designer</title>
-  <meta name="description" content="Portfolio of Nabeela Mohamed, digital designer studying at Yrgo in Gothenburg. UI, UX and motion design.">
+  <title>Nabeela Mohamed, Digital Designer</title>
+  <meta name="description" content="Portfolio of Nabeela Mohamed, digital designer based in Gothenburg. Motion, UI and UX design.">
   <meta name="theme-color" content="#f6f4f0">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900&amp;display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;display=swap">
+  <link rel="preload" href="fonts/dm-mono-regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Navigation -->
-  <header class="site-header" id="top">
+  <!-- Site / Nav -->
+  <header class="nav" id="top">
     <div class="wrap">
-      <div class="bar grid">
-        <a class="brand label" href="#top">Nabeela Mohamed</a>
-        <nav class="nav label" aria-label="Main">
+      <div class="bar">
+        <a class="label" href="#top">Nabeela Mohamed</a>
+        <nav class="links label" aria-label="Main">
           <a href="#work">Work</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
@@ -44,148 +43,104 @@
       <a href="#about">about</a>
       <a href="#contact">contact</a>
     </nav>
-    <p class="label">Gothenburg, SE — <span data-clock>--:--</span></p>
   </div>
 
   <main id="main">
-    <!-- Hero — Moodboard › Layout (desktop) -->
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <h1 class="wordmark" id="hero-title"><span class="sr-only">Nabeela Mohamed, digital designer — </span><span data-fit>portfolio</span></h1>
-      <div class="hero-meta grid">
-        <p class="label m1">Digital designer<br>based in Gothenburg</p>
-        <p class="label m2">Selected work<br>2025 — 26</p>
-        <p class="label m3 muted">Gothenburg, SE<br><span data-clock>--:--</span> local time</p>
+    <!-- Site / Hero -->
+    <section class="hero wrap" aria-label="Introduction">
+      <div class="intro grid label">
+        <p class="i1">Digital designer<br>based in Gothenburg</p>
+        <p class="i2">Motion, UI and<br>UX design</p>
+        <p class="i3 muted">Portfolio<br>2026</p>
+      </div>
+      <h1 class="name" data-fit>
+        <span class="line">nabeela</span>
+        <span class="line">mohamed<span class="dot">.</span></span>
+      </h1>
+    </section>
+
+    <!-- Site / Selected Work -->
+    <section class="work wrap section" id="work" aria-labelledby="work-title">
+      <div class="head">
+        <h2 class="heading" id="work-title">selected work</h2>
+        <span class="heading year" aria-hidden="true">’26</span>
       </div>
 
-      <!-- Featured work — the two blocks under the wordmark -->
-      <div class="featured grid" data-reveal>
-        <a class="card wide" href="work/portfolio-system.html">
-          <div class="media">
-            <picture><source type="image/webp" srcset="images/system-cover-600.webp 600w, images/system-cover-1200.webp 1200w, images/system-cover-1800.webp 1800w, images/system-cover-2400.webp 2400w" sizes="(max-width: 767px) 100vw, 58vw"><img src="images/system-cover-1200.jpg" srcset="images/system-cover-600.jpg 600w, images/system-cover-1200.jpg 1200w, images/system-cover-1800.jpg 1800w, images/system-cover-2400.jpg 2400w" sizes="(max-width: 767px) 100vw, 58vw" width="2400" height="1600" alt="My portfolio homepage in Figma on desktop and phone, on a dark green background" loading="eager" fetchpriority="high" decoding="async"></picture>
-          </div>
-          <div class="card-meta">
-            <span class="label">01</span>
-            <h2 class="sub card-title">Portfolio system <span class="arrow" aria-hidden="true">→</span></h2>
-            <span class="label muted">UI · Design system · Web — 2026</span>
-          </div>
-        </a>
-        <a class="card narrow" href="work/layout-studies.html">
-          <div class="media ink">
-            <picture><source type="image/webp" srcset="images/layout-cover-600.webp 600w, images/layout-cover-1200.webp 1200w, images/layout-cover-1800.webp 1800w" sizes="(max-width: 767px) 100vw, 42vw"><img src="images/layout-cover-1200.jpg" srcset="images/layout-cover-600.jpg 600w, images/layout-cover-1200.jpg 1200w, images/layout-cover-1800.jpg 1800w" sizes="(max-width: 767px) 100vw, 42vw" width="1800" height="1200" alt="Desktop layout sketch with the word portfolio, small mono text and two colour blocks" loading="eager" fetchpriority="high" decoding="async"></picture>
-          </div>
-          <div class="card-meta">
-            <span class="label">02</span>
-            <h2 class="sub card-title">Layout studies <span class="arrow" aria-hidden="true">→</span></h2>
-            <span class="label muted">Layout · Grids — 2026</span>
-          </div>
-        </a>
+      <div class="projects grid">
+        <article class="card span-7" data-reveal>
+          <div class="media red" role="img" aria-label="Image coming soon"></div>
+          <div class="meta"><h3 class="sub">Project name</h3><p class="label muted">Motion design</p></div>
+        </article>
+        <article class="card span-5" data-reveal>
+          <div class="media green" role="img" aria-label="Image coming soon"></div>
+          <div class="meta"><h3 class="sub">Project name</h3><p class="label muted">UI design</p></div>
+        </article>
+        <article class="card span-5" data-reveal>
+          <div class="media black" role="img" aria-label="Image coming soon"></div>
+          <div class="meta"><h3 class="sub">Project name</h3><p class="label muted">UX design</p></div>
+        </article>
+        <article class="card span-7" data-reveal>
+          <div class="media stone" role="img" aria-label="Image coming soon"></div>
+          <div class="meta"><h3 class="sub">Project name</h3><p class="label muted">Graphic design</p></div>
+        </article>
       </div>
     </section>
 
-    <!-- Work — Moodboard › Layout (tablet): big word, numbered list, colour blocks -->
-    <section class="section wrap" id="work" aria-labelledby="work-title">
-      <div class="work-head grid" data-reveal>
-        <h2 class="big" id="work-title">work</h2>
-        <p class="body">I design clear, considered digital experiences. Here is what I’ve made so far, with more on the way.</p>
+    <!-- Site / More Work (Gallery Slider + Slider controls) -->
+    <section class="more wrap section" aria-labelledby="more-title">
+      <h2 class="label" id="more-title">( More work )</h2>
+      <div class="slider" id="slider" tabindex="0" role="region" aria-label="More work. Use the arrow keys to scroll.">
+        <figure class="slide"><div class="media stone"></div><figcaption class="label">Motion design</figcaption></figure>
+        <figure class="slide"><div class="media black"></div><figcaption class="label">UI design</figcaption></figure>
+        <figure class="slide"><div class="media green"></div><figcaption class="label">UX design</figcaption></figure>
+        <figure class="slide"><div class="media red"></div><figcaption class="label">Graphic design</figcaption></figure>
+        <figure class="slide"><div class="media stone"></div><figcaption class="label">Motion design</figcaption></figure>
+        <figure class="slide"><div class="media black"></div><figcaption class="label">UI design</figcaption></figure>
       </div>
-
-      <ol class="index" data-reveal>
-        <li><a class="row grid label" href="work/portfolio-system.html"><span class="n">01</span><span class="t">Portfolio system</span><span class="k">UI, design system, web</span><span class="y">2026</span></a></li>
-        <li><a class="row grid label" href="work/layout-studies.html"><span class="n">02</span><span class="t">Layout studies</span><span class="k">Layout, grids</span><span class="y">2026</span></a></li>
-        <li><div class="row grid label is-empty"><span class="n">03</span><span class="t">Coming soon</span><span class="k">—</span><span class="y">—</span></div></li>
-        <li><div class="row grid label is-empty"><span class="n">04</span><span class="t">Coming soon</span><span class="k">—</span><span class="y">—</span></div></li>
-      </ol>
-
-      <!-- Space for the next projects -->
-      <div class="slots grid" data-reveal>
-        <div class="slot green" role="img" aria-label="Space for project 03, coming soon"><span class="label">03</span><span class="label">Project coming soon</span></div>
-        <div class="slot red" role="img" aria-label="Space for project 04, coming soon"><span class="label">04</span><span class="label">Project coming soon</span></div>
+      <div class="controls">
+        <button type="button" id="arrow_back" aria-label="Previous" aria-controls="slider">
+          <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M47 12H2M12 2 2 12l10 10"/></svg>
+        </button>
+        <button type="button" id="arrow_forward" aria-label="Next" aria-controls="slider">
+          <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M1 12h45M36 2l10 10-10 10"/></svg>
+        </button>
       </div>
     </section>
 
-    <!-- Process — Gallery Slider + Slider controls (Design Foundations › Work in progress) -->
-    <section class="section wrap" id="process" aria-labelledby="process-title">
-      <div class="section-head grid" data-reveal>
-        <h2 class="big" id="process-title">process</h2>
-        <p class="label muted">From my Figma file: the type, colours, layouts and components this site is built from.</p>
-      </div>
-
-      <div class="slider-wrap" data-reveal>
-        <div class="slider" id="slider" tabindex="0" role="region" aria-label="Process images, use the arrow keys to scroll">
-          <figure class="slide">
-            <div class="media r-4-5"><picture><source type="image/webp" srcset="images/process-type-600.webp 600w, images/process-type-1200.webp 1200w" sizes="(max-width: 767px) 66vw, 40vw"><img src="images/process-type-1200.jpg" srcset="images/process-type-600.jpg 600w, images/process-type-1200.jpg 1200w" sizes="(max-width: 767px) 66vw, 40vw" width="1200" height="1500" alt="Typography sheet: Satoshi for headings, DM Mono for everything else" loading="lazy" decoding="async"></picture></div>
-            <figcaption class="label"><span>01</span>Typography</figcaption>
-          </figure>
-          <figure class="slide">
-            <div class="media r-4-5"><picture><source type="image/webp" srcset="images/process-colours-600.webp 600w, images/process-colours-1200.webp 1200w" sizes="(max-width: 767px) 66vw, 40vw"><img src="images/process-colours-1200.jpg" srcset="images/process-colours-600.jpg 600w, images/process-colours-1200.jpg 1200w" sizes="(max-width: 767px) 66vw, 40vw" width="1200" height="1500" alt="Colour swatches: black #111111, off-white #F6F4F0, dark green #1E3A2F and dark red #6E1414" loading="lazy" decoding="async"></picture></div>
-            <figcaption class="label"><span>02</span>Colours</figcaption>
-          </figure>
-          <figure class="slide">
-            <div class="media r-4-5"><picture><source type="image/webp" srcset="images/process-scale-600.webp 600w, images/process-scale-1200.webp 1200w" sizes="(max-width: 767px) 66vw, 40vw"><img src="images/process-scale-1200.jpg" srcset="images/process-scale-600.jpg 600w, images/process-scale-1200.jpg 1200w" sizes="(max-width: 767px) 66vw, 40vw" width="1200" height="1500" alt="Text styles for desktop and mobile: Heading, Subheading, Body, Link L and Link S" loading="lazy" decoding="async"></picture></div>
-            <figcaption class="label"><span>03</span>Text styles</figcaption>
-          </figure>
-          <figure class="slide">
-            <div class="media r-4-5"><picture><source type="image/webp" srcset="images/process-layout-600.webp 600w, images/process-layout-1200.webp 1200w" sizes="(max-width: 767px) 66vw, 40vw"><img src="images/process-layout-1200.jpg" srcset="images/process-layout-600.jpg 600w, images/process-layout-1200.jpg 1200w" sizes="(max-width: 767px) 66vw, 40vw" width="1200" height="1500" alt="Tablet and mobile layout sketches with a numbered work list and colour blocks" loading="lazy" decoding="async"></picture></div>
-            <figcaption class="label"><span>04</span>Layout</figcaption>
-          </figure>
-          <figure class="slide">
-            <div class="media r-4-5"><picture><source type="image/webp" srcset="images/process-components-600.webp 600w, images/process-components-1200.webp 1200w" sizes="(max-width: 767px) 66vw, 40vw"><img src="images/process-components-1200.jpg" srcset="images/process-components-600.jpg 600w, images/process-components-1200.jpg 1200w" sizes="(max-width: 767px) 66vw, 40vw" width="1200" height="1500" alt="Responsive components with desktop and mobile variants" loading="lazy" decoding="async"></picture></div>
-            <figcaption class="label"><span>05</span>Components</figcaption>
-          </figure>
-          <figure class="slide">
-            <div class="media r-4-5"><picture><source type="image/webp" srcset="images/process-mobile-600.webp 600w, images/process-mobile-1200.webp 1200w" sizes="(max-width: 767px) 66vw, 40vw"><img src="images/process-mobile-1200.jpg" srcset="images/process-mobile-600.jpg 600w, images/process-mobile-1200.jpg 1200w" sizes="(max-width: 767px) 66vw, 40vw" width="1200" height="1500" alt="The homepage designed at 375 pixels wide for phones" loading="lazy" decoding="async"></picture></div>
-            <figcaption class="label"><span>06</span>Mobile</figcaption>
-          </figure>
+    <!-- Site / About -->
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="grid row">
+          <h2 class="label span-4" id="about-title">( About )</h2>
+          <p class="statement span-8">I’m Nabeela, a digital designer studying at Yrgo in Gothenburg. I work with motion, interfaces and user experience, and I like design that feels calm, clear and a little bit bold.</p>
         </div>
-        <div class="controls">
-          <button type="button" id="arrow_back" aria-label="Previous image" aria-controls="slider">←</button>
-          <button type="button" id="arrow_forward" aria-label="Next image" aria-controls="slider">→</button>
+        <div class="grid row details">
+          <div class="portrait span-4" role="img" aria-label="Portrait coming soon"></div>
+          <dl class="lists span-8 label">
+            <div><dt>Skills</dt><dd>Motion design</dd><dd>UI design</dd><dd>UX design</dd></div>
+            <div><dt>Tools</dt><dd>Figma</dd><dd>After Effects</dd><dd>Premiere Pro</dd><dd>Adobe Media Encoder</dd></div>
+            <div><dt>Education</dt><dd>Yrgo</dd><dd>Digital Design</dd></div>
+            <div><dt>Experience</dt><dd>Role, Company</dd><dd>Role, Company</dd></div>
+          </dl>
         </div>
       </div>
-    </section>
-
-    <!-- About — About Section + List Section -->
-    <section class="section wrap about grid" id="about" aria-labelledby="about-title">
-      <h2 class="big" id="about-title" data-reveal>about</h2>
-
-      <div class="about-text body" data-reveal>
-        <p>I’m Nabeela, a digital design student at Yrgo in Gothenburg.</p>
-        <p>I work across UI, UX and motion. I like design that feels calm and clear, with one bold move: a big word, a strong colour, a grid you can feel.</p>
-        <p>Most of my projects start in Figma with a type scale and a grid, and end up as something you can click.</p>
-      </div>
-
-      <div class="portrait slot" role="img" aria-label="Space for a portrait photo" data-reveal>
-        <span class="label">Portrait</span><span class="label">Coming soon</span>
-      </div>
-
-      <dl class="facts label" data-reveal>
-        <div><dt>Skills</dt><dd>Motion design</dd><dd>UI design</dd><dd>UX design</dd></div>
-        <div><dt>Tools</dt><dd>Figma</dd><dd>After Effects</dd><dd>Premiere Pro</dd><dd>Adobe Media Encoder</dd></div>
-        <div><dt>Education</dt><dd>Yrgo</dd><dd>Digital Design</dd></div>
-        <div><dt>Experience</dt><dd>Role, Company</dd><dd>Role, Company</dd></div>
-      </dl>
     </section>
   </main>
 
-  <!-- Link Footer -->
-  <footer class="site-footer" id="contact">
+  <!-- Site / Contact -->
+  <footer class="contact section" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <nav class="links" aria-label="Footer">
-        <a href="#work"><span>All cases</span><span class="arrow" aria-hidden="true">→</span></a>
-        <a href="#about"><span>My experience</span><span class="arrow" aria-hidden="true">→</span></a>
-        <a href="mailto:hello@example.com"><span>Let’s work together</span><span class="arrow" aria-hidden="true">→</span></a>
+      <p class="label">( Contact )</p>
+      <h2 class="display" id="contact-title">let’s work<br>together<span>.</span></h2>
+      <nav class="rows" aria-label="Contact">
+        <a href="mailto:hello@example.com"><span>Email</span><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M1 12h45M36 2l10 10-10 10"/></svg></a>
+        <a href="https://www.linkedin.com/" rel="noopener"><span>LinkedIn</span><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M1 12h45M36 2l10 10-10 10"/></svg></a>
+        <a href="https://www.instagram.com/" rel="noopener"><span>Instagram</span><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M1 12h45M36 2l10 10-10 10"/></svg></a>
       </nav>
-      <div class="footer-bar grid label">
-        <div class="f1">
-          <a href="mailto:hello@example.com">Email</a>
-          <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
-          <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
-        </div>
-        <p class="f2 muted">Gothenburg, SE<br><span data-clock>--:--</span> local time</p>
-        <div class="f3">
-          <a href="#top">Back to top ↑</a>
-          <span class="muted">© <span data-year>2026</span> Nabeela Mohamed</span>
-        </div>
+      <div class="foot label">
+        <p>© <span data-year>2026</span> Nabeela Mohamed</p>
+        <p>Gothenburg, Sweden</p>
+        <a href="#top">Back to top ↑</a>
       </div>
     </div>
   </footer>

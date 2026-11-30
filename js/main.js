@@ -1,34 +1,27 @@
-// Nabeela Mohamed — Portfolio
-// Behaviour for the slider comes from the annotations in the Figma file:
+// Nabeela Mohamed, Portfolio
+// Behaviour comes from the Figma annotations (Dev Mode, "Interaction"):
 //   "arrow_back moves the slider one step back when applicable.
-//    arrow_forward moves the slider one step forward when applicable."
-//   "Cards scale and align to the layout grid. The controls make the cards snap to the grid."
-
-document.documentElement.classList.add('js');
+//    arrow_forward moves the slider one step forward when applicable.
+//    Cards snap to the grid. An arrow is greyed out at the end.
+//    On phones the arrows are hidden: swipe, or tap the outer 25% left or
+//    right of the slider to move one card."
 
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // ---------- Wordmark: fit "portfolio" to the full width of the grid ----------
-  // The word sits in an inline <span data-fit> inside the heading: measure the
-  // span at 100px, then scale the heading so the word fills the heading's width.
-  const fitTargets = document.querySelectorAll('[data-fit]');
-  const fit = () => {
-    fitTargets.forEach((word) => {
-      const heading = word.parentElement;
-      heading.style.fontSize = '100px';
-      const width = word.getBoundingClientRect().width;
-      if (width) heading.style.fontSize = `${Math.floor((100 * heading.clientWidth) / width * 10) / 10}px`;
-    });
-  };
-  if (fitTargets.length) {
+  // ---------- Hero: the name fills the full width of the grid ----------
+  // Measure the widest line at 100px, then scale so it matches the heading width.
+  const name = document.querySelector('[data-fit]');
+  if (name) {
+    const fit = () => {
+      name.style.fontSize = '100px';
+      const widest = Math.max(...[...name.querySelectorAll('.line')].map((l) => l.getBoundingClientRect().width));
+      if (widest) name.style.fontSize = `${Math.floor((100 * name.clientWidth) / widest * 10) / 10}px`;
+    };
     fit();
     if (document.fonts) document.fonts.ready.then(fit);
     let raf = 0;
-    window.addEventListener('resize', () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(fit);
-    });
+    window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
   }
 
   // ---------- Gallery Slider ----------
@@ -54,8 +47,7 @@ document.documentElement.classList.add('js');
     back.addEventListener('click', () => track.scrollBy({ left: -step() }));
     forward.addEventListener('click', () => track.scrollBy({ left: step() }));
 
-    // Phones: tap the far left or far right of the slider to move one card
-    // (swiping still works as normal).
+    // Phones: tap the far left or far right of the slider to move one card.
     const phone = window.matchMedia('(max-width: 767px)');
     track.addEventListener('click', (e) => {
       if (!phone.matches) return;
@@ -72,15 +64,12 @@ document.documentElement.classList.add('js');
     });
 
     let frame = 0;
-    track.addEventListener('scroll', () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
-    }, { passive: true });
+    track.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }, { passive: true });
     window.addEventListener('resize', update);
     update();
   }
 
-  // ---------- Navigation: phone menu ----------
+  // ---------- Phone menu ----------
   const button = document.getElementById('menu-btn');
   const menu = document.getElementById('menu');
   const close = document.getElementById('menu-close');
@@ -98,19 +87,10 @@ document.documentElement.classList.add('js');
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setOpen(false); });
   }
 
-  // ---------- Local time in Gothenburg ----------
-  const clocks = document.querySelectorAll('[data-clock]');
-  if (clocks.length) {
-    const format = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit' });
-    const tick = () => clocks.forEach((el) => { el.textContent = format.format(new Date()); });
-    tick();
-    setInterval(tick, 15000);
-  }
-
   // ---------- Year in the footer ----------
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  // ---------- Fade sections in as they scroll into view ----------
+  // ---------- Projects fade in as they scroll into view ----------
   const reveal = document.querySelectorAll('[data-reveal]');
   if (reveal.length && 'IntersectionObserver' in window && !reduceMotion.matches) {
     const io = new IntersectionObserver((entries) => {
