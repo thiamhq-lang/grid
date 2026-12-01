@@ -387,7 +387,8 @@ svg { display: block; }
 .tbl.log .total { padding-block: 28px; }
 @media (max-width: 767px) {
   .tbl .tr > :first-child, .tbl .tr > :last-child,
-  .tbl.three .tr > :nth-child(2), .tbl.log .tr > :nth-child(2) { grid-column: 1 / -1; }
+  .tbl.three .tr > :nth-child(2), .tbl.three .tr > :last-child,
+  .tbl.log .tr > :nth-child(2) { grid-column: 1 / -1; }
   .tbl .head { display: none; }
   .tbl.three .tr > :nth-child(2)::before { content: var(--a, "Asked: "); }
   .tbl.three .tr > :last-child::before { content: var(--b, "Decided: "); color: var(--green); }
