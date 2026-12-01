@@ -331,9 +331,16 @@ svg { display: block; }
   opacity: 0; transform: translate(var(--x, 50%), var(--y, 50%)) translate(-50%, -50%);
   white-space: nowrap;
 }
+/* Placeholders: a solid label so "Coming soon" reads on the grey */
+.card:not(.case) .cursor { background: var(--white); color: var(--green); border-color: var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
 @media (hover: hover) {
-  .card-link:hover .cursor { opacity: 1; }
+  .card:hover .cursor { opacity: 1; }
+  .card:not(.case):hover .media { background: var(--chalk); }
+  .card:hover .sub { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 2px; text-decoration-color: var(--green); }
 }
+/* Pressing a project gives a small push-in */
+.card .media { transition: transform 0.25s ease, background-color 0.3s ease; }
+.card:active .media { transform: scale(0.985); }
 
 /* ---------- Site / Ticker ---------- */
 .ticker {
