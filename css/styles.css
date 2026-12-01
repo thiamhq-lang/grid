@@ -297,6 +297,9 @@ svg { display: block; }
 /* ---------- Hero extras: live clock ---------- */
 .clock { color: var(--fg-2); font-variant-numeric: tabular-nums; }
 .name .line > span { display: inline-block; }
+/* line-height is 0.85, so give each animated letter room for its ascender and
+   descender (the g), or browsers can crop the glyph while it animates */
+.name .line > span, .name .char, .name .dot { padding-block: 0.1em 0.22em; margin-block: -0.1em -0.22em; }
 
 /* ---------- Case card (a project with a real image + case page) ---------- */
 .card-link { display: flex; flex-direction: column; gap: 16px; }
