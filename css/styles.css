@@ -88,7 +88,7 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, dl, dd, figure { margin: 0; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 svg { display: block; }
-:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 ::selection { background: var(--red); color: var(--white); }
 
 .skip-link {
@@ -163,7 +163,7 @@ svg { display: block; }
   border-bottom: 1px solid var(--line);
 }
 .links { display: flex; gap: var(--gap); }
-.links a:hover, .bar > a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.links a:hover, .bar > a:hover { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--green); }
 .menu-btn { display: none; }
 
 .menu {
@@ -283,6 +283,7 @@ svg { display: block; }
 .contact .display .dot { color: var(--red); }
 .contact .wrap { display: flex; flex-direction: column; gap: var(--gap-lg); }
 .rows { border-bottom: 1px solid var(--line); }
+.rows a:hover svg { color: var(--green); }
 .rows a {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding-block: var(--gap);
@@ -290,7 +291,7 @@ svg { display: block; }
   font-size: var(--t-link-l); line-height: 1.1;
 }
 .foot { display: flex; justify-content: space-between; gap: 8px; color: var(--fg-2); }
-.foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--green); }
 @media (max-width: 767px) {
   .foot { flex-direction: column; }
 }
@@ -307,19 +308,19 @@ svg { display: block; }
 .card .media { position: relative; overflow: hidden; }
 .card .media picture, .card .media img { display: block; width: 100%; height: 100%; }
 .card .media img { object-fit: cover; }
-.card-link:hover .sub { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 2px; }
+.card-link:hover .sub { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 2px; text-decoration-color: var(--green); }
 .card-link:focus-visible { outline-offset: 8px; }
 /* "View case" label: follows the cursor on devices that can hover */
 .cursor {
   position: absolute; left: 0; top: 0; pointer-events: none;
-  padding: 8px 12px; background: var(--white); color: var(--black);
+  padding: 8px 12px; background: var(--white); color: var(--green);
   opacity: 0; transform: translate(var(--x, 50%), var(--y, 50%)) translate(-50%, -50%);
   white-space: nowrap;
 }
 @media (hover: hover) {
   .card:hover .cursor { opacity: 1; }
   .card:not(.case):hover .media { background: var(--chalk); }
-  .card:hover .sub { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 2px; }
+  .card:hover .sub { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 2px; text-decoration-color: var(--green); }
 }
 /* Pressing a project gives a small push-in */
 .card .media { transition: transform 0.25s ease, background-color 0.3s ease; }
@@ -333,7 +334,7 @@ svg { display: block; }
   font-size: var(--t-link-l); line-height: 1.1;
 }
 .ticker-track { display: inline-flex; align-items: center; gap: 0.6em; padding-right: 0.6em; }
-.ticker i { font-style: normal; color: var(--red); }
+.ticker i { font-style: normal; color: var(--green); }
 
 /* ---------- Custom cursor (mouse only, added by JS) ---------- */
 .dot-cursor { display: none; }
@@ -372,6 +373,7 @@ svg { display: block; }
   .slider { scroll-behavior: smooth; }
   .rows svg, .controls button { transition: transform 0.3s ease; }
   .rows a:hover svg { transform: translateX(8px); }
+  .rows svg { transition: transform 0.3s ease, color 0.3s ease; }
   @media (hover: hover) {
     #arrow_back:not([aria-disabled="true"]):hover { transform: translateX(-6px); }
     #arrow_forward:not([aria-disabled="true"]):hover { transform: translateX(6px); }
@@ -389,7 +391,7 @@ svg { display: block; }
 }
 .case-hero .intro { margin-bottom: var(--gap-lg); }
 .case-hero .name { font-size: var(--t-display); }
-.back:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.back:hover { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--green); }
 @media (max-width: 767px) {
   .case-hero .intro .i1 { display: block; grid-column: 1 / -1; margin-bottom: var(--gap); }
   .case-hero .intro .i3 { order: 0; text-align: right; }
