@@ -110,19 +110,6 @@
     setInterval(tick, 15000);
   }
 
-  // ---------- Fade blocks in as they scroll into view ----------
-  const reveals = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-      });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('in'));
-  }
-
   // ---------- "View case" label follows the cursor over project images ----------
   document.querySelectorAll('[data-cursor]').forEach((box) => {
     box.addEventListener('pointermove', (e) => {
