@@ -318,13 +318,8 @@ svg { display: block; }
   white-space: nowrap;
 }
 @media (hover: hover) {
-  .card:hover .cursor { opacity: 1; }
-  .card:not(.case):hover .media { background: var(--chalk); }
-  .card:hover .sub { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 2px; text-decoration-color: var(--green); }
+  .card-link:hover .cursor { opacity: 1; }
 }
-/* Pressing a project gives a small push-in */
-.card .media { transition: transform 0.25s ease, background-color 0.3s ease; }
-.card:active .media { transform: scale(0.985); }
 
 /* ---------- Site / Ticker ---------- */
 .ticker {
