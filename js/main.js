@@ -49,6 +49,30 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step() }); }
     });
 
+    // Mouse: click and drag the slider like a phone swipe, then snap to the nearest card.
+    let down = false; let moved = false; let startX = 0; let startLeft = 0;
+    track.querySelectorAll('img').forEach((img) => { img.draggable = false; });
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) { moved = true; track.classList.add('dragging'); }
+      if (moved) track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      track.classList.remove('dragging');
+      const s = step();
+      track.scrollTo({ left: Math.round(track.scrollLeft / s) * s });
+    });
+    // A drag shouldn't count as a click
+    track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
     let frame = 0;
     track.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }, { passive: true });
     window.addEventListener('resize', update);
