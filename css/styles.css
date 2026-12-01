@@ -108,12 +108,15 @@ svg { display: block; }
   column-gap: var(--gap);
 }
 .grid > * { min-width: 0; }
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: span 3; }
 .span-4 { grid-column: span 4; }
 .span-5 { grid-column: span 5; }
 .span-7 { grid-column: span 7; }
+.span-6 { grid-column: span 6; }
 .span-8 { grid-column: span 8; }
 @media (max-width: 767px) {
-  .span-4, .span-5, .span-7, .span-8 { grid-column: 1 / -1; }
+  .span-3, .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: 1 / -1; }
 }
 .section { padding-top: var(--section); }
 
@@ -314,16 +317,10 @@ svg { display: block; }
 }
 
 /* ---------- Site / Process ---------- */
-.process .row { row-gap: var(--gap); }
-.steps {
-  list-style: none; margin: var(--gap-lg) 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap);
-}
-.steps li { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
-.steps p { font-size: 14px; line-height: 1.55; }
-.process .rows { margin-top: var(--gap-lg); }
-@media (max-width: 1023px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px)  { .steps { grid-template-columns: 1fr; } }
+.process { display: flex; flex-direction: column; gap: var(--gap); }
+.steps { list-style: none; margin: 0; padding: 0; row-gap: var(--gap); }
+.steps li { padding-top: 16px; border-top: 1px solid var(--line); }
+@media (min-width: 768px) and (max-width: 1023px) { .steps .span-3 { grid-column: span 6; } }
 
 /* ---------- Site / Ticker ---------- */
 .ticker {
@@ -392,7 +389,7 @@ svg { display: block; }
 /* ==========================================================================
    Case study page (work/*.html)
    Built from the same blocks: Site / Nav, Gallery Slider, Link Row, Contact.
-   New blocks: Site / Case Header, Site / Table (UX statement, Claude log, testing, time log).
+   New blocks: Site / Case Header, Site / Table (testing).
    ========================================================================== */
 .case-hero {
   display: flex; flex-direction: column; gap: var(--gap);
@@ -408,41 +405,22 @@ svg { display: block; }
 .cover { display: block; }
 .cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 @media (max-width: 767px) { .cover img { aspect-ratio: 4 / 3; } }
-.facts { margin-top: var(--gap); padding-top: var(--gap); border-top: 1px solid var(--line); }
+.facts { margin-top: var(--gap); padding-top: var(--gap); border-top: 1px solid var(--line); row-gap: var(--gap); }
+.facts div { display: flex; flex-direction: column; gap: 10px; }
+.facts dt { color: var(--fg-2); }
+@media (max-width: 767px) { .facts .span-3 { grid-column: span 3; } }
 .stack { display: flex; flex-direction: column; gap: var(--gap); }
 .stack .muted { max-width: 60ch; }
 .quote { color: var(--black); }
 .quote .dot { color: var(--red); }
 
-/* Site / Table: label column (4 of 12) + content (8 of 12) */
+/* Site / Table: each row is a 12-col grid, cells span 4 + 4 + 4 */
 .tbl { margin-top: var(--gap-lg); border-bottom: 1px solid var(--line); }
-.tbl .tr {
-  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gap); row-gap: 6px;
-  padding-block: 20px; border-top: 1px solid var(--line);
-}
-.tbl .tr > :first-child { grid-column: span 4; padding-top: 0.2em; }
-.tbl .tr > :last-child { grid-column: span 8; }
-.tbl dd { margin: 0; }
-/* three columns: topic 4 / asked 4 / decided 4 */
-.tbl.three .tr > :nth-child(2) { grid-column: span 4; color: var(--fg-2); }
-.tbl.three .tr > :last-child { grid-column: span 4; }
-.tbl .head { padding-block: 12px; }
-.tbl .head > * { padding-top: 0; color: var(--fg-2); }
-/* time log: date 4 / what 6 / hours 2 */
-.tbl.log .tr > :nth-child(2) { grid-column: span 6; }
-.tbl.log .tr > :last-child { grid-column: span 2; text-align: right; font-variant-numeric: tabular-nums; }
-.tbl.log .total { padding-block: 28px; }
+.tbl .tr { row-gap: 6px; padding-block: 20px; border-top: 1px solid var(--line); }
+.tbl .head { padding-block: 12px; color: var(--fg-2); }
 @media (max-width: 767px) {
-  .tbl .tr > :first-child, .tbl .tr > :last-child,
-  .tbl.three .tr > :nth-child(2), .tbl.three .tr > :last-child,
-  .tbl.log .tr > :nth-child(2) { grid-column: 1 / -1; }
   .tbl .head { display: none; }
-  .tbl.three .tr > :nth-child(2)::before { content: var(--a, "Asked: "); }
-  .tbl.three .tr > :last-child::before { content: var(--b, "Decided: "); color: var(--green); }
-  .tbl.log .tr > :nth-child(2) { grid-column: span 4; }
-  .tbl.log .tr > :last-child { grid-column: span 2; }
-  .tbl.log .total > :nth-child(2) { display: none; }
-  .tbl.log .total > :first-child { grid-column: span 4; }
+  .tbl [data-pre]::before { content: attr(data-pre) ": "; color: var(--green); }
 }
 
 /* Gallery Slider with phone screens: 3 of 12 columns (4 of 6 on phones) */
