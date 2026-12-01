@@ -186,6 +186,19 @@
     });
   }
 
+  // ---------- Grid overlay: press G (or add ?grid to the URL) to see the 12/6 columns ----------
+  const overlay = document.createElement('div');
+  overlay.className = 'grid-overlay wrap';
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.innerHTML = `<div class="grid">${'<span></span>'.repeat(12)}</div>`;
+  document.body.appendChild(overlay);
+  if (new URLSearchParams(location.search).has('grid')) overlay.classList.add('on');
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() !== 'g' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest('input, textarea, [contenteditable]')) return;
+    overlay.classList.toggle('on');
+  });
+
   // ---------- Year in the footer ----------
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 

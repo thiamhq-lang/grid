@@ -37,6 +37,12 @@ The CSS custom properties at the top of `css/styles.css` mirror the Figma variab
 - **Type:** Satoshi (headings, loaded from Fontshare) and DM Mono (everything else, bundled in `fonts/`).
 - **Grid:** 12 columns, 32px margins and gaps on desktop; 6 columns, 16px on phones (breakpoint 768px).
 
+## Grid
+
+- Every section sits on one 12-column grid (6 on phones): `.wrap` for the margins, `.grid` for the columns, `.span-*` for placement. The About lists use `subgrid`, so they land on the same columns.
+- Sliders size their cards from the same column math (`--cols`, `--gap`).
+- **Press G** (or open a page with `?grid`) to show the columns on top of the page, like the layout grid in Figma.
+
 ## Behaviour (from the Figma annotations)
 
 - Slider cards are 4 of 12 columns on desktop and 4 of 6 on phones. The arrows move one card at a time, snap to the grid and grey out at the ends. Arrow keys work when the slider has focus.

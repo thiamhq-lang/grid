@@ -34,6 +34,7 @@
   --fg-3: rgba(17, 17, 17, 0.3);    /* greyed-out slider arrow (30% in Figma) */
   --glass: rgba(246, 244, 240, 0.28);      /* see-through off-white for the hover label */
   --glass-line: rgba(246, 244, 240, 0.45); /* its hairline edge */
+  --grid-tint: rgba(110, 20, 20, 0.08);    /* column overlay, like the red layout grid in Figma */
 
   /* Text styles: Satoshi for headings, DM Mono for everything else */
   --font-head: "Satoshi", "Helvetica Neue", Arial, sans-serif;
@@ -110,15 +111,13 @@ svg { display: block; }
   column-gap: var(--gap);
 }
 .grid > * { min-width: 0; }
-.span-2 { grid-column: span 2; }
 .span-3 { grid-column: span 3; }
 .span-4 { grid-column: span 4; }
 .span-5 { grid-column: span 5; }
 .span-7 { grid-column: span 7; }
-.span-6 { grid-column: span 6; }
 .span-8 { grid-column: span 8; }
 @media (max-width: 767px) {
-  .span-3, .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: 1 / -1; }
+  .span-3, .span-4, .span-5, .span-7, .span-8 { grid-column: 1 / -1; }
 }
 .section { padding-top: var(--section); }
 
@@ -273,11 +272,15 @@ svg { display: block; }
 .about .row { row-gap: var(--gap); }
 .about .details { margin-top: var(--gap-lg); row-gap: var(--gap-lg); }
 .portrait { aspect-ratio: 4 / 5; background: var(--stone); }
-.lists { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 32px; align-content: start; }
-.lists div { display: flex; flex-direction: column; gap: 10px; }
+/* The lists sit on the page grid itself (subgrid): each list spans 2 of 12 columns */
+.lists { display: grid; grid-template-columns: subgrid; row-gap: var(--gap); align-content: start; }
+.lists div { grid-column: span 2; display: flex; flex-direction: column; gap: 10px; }
 .lists dt { color: var(--fg-2); }
-@media (max-width: 1023px) {
-  .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1023px) { .lists div { grid-column: span 4; } } /* 2 per row */
+@media (max-width: 767px)  { .lists div { grid-column: span 3; } } /* 2 per row on the 6-col grid */
+@supports not (grid-template-columns: subgrid) {
+  .lists { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); }
+  .lists div { grid-column: auto; }
 }
 
 /* ---------- Site / Contact (Link Rows + footer) ---------- */
@@ -297,6 +300,13 @@ svg { display: block; }
 @media (max-width: 767px) {
   .foot { flex-direction: column; }
 }
+
+/* ---------- Grid overlay: press G (or open the page with ?grid) ---------- */
+.grid-overlay { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: none; }
+.grid-overlay.on { display: block; }
+.grid-overlay .grid { height: 100%; }
+.grid-overlay span { background: var(--grid-tint); }
+@media (max-width: 767px) { .grid-overlay span:nth-child(n + 7) { display: none; } }
 
 /* ---------- Hero extras: live clock ---------- */
 .clock { color: var(--fg-2); font-variant-numeric: tabular-nums; }

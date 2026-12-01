@@ -34,7 +34,8 @@ Portfolio website for Nabeela Mohamed (digital design student, Yrgo). Plain HTML
 
 ## Conventions
 - All tokens live at the top of `css/styles.css`. Use them, never hard-code colours or sizes.
-- Grid placement uses the same column spans as the Figma components (`.span-4/5/7/8`).
+- Grid placement uses the same column spans as the Figma components (`.span-3/4/5/7/8`). The About lists use `subgrid`.
+  Press G (or `?grid`) for a column overlay. In Figma, the page frames' layout grids are bound to grid/margin and grid/gap.
 - Images: put originals in `images/originals/`, run `python3 scripts/build-images.py`, use `<picture>` with WebP + JPEG `srcset`. Lazy-load anything below the first screen.
 - Slider controls: `#arrow_back` / `#arrow_forward`, one card per step, disabled at the ends, hidden on phones.
   On phones, tapping the outer 25% left/right of the slider moves one card.
