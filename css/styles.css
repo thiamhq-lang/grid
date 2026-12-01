@@ -231,6 +231,7 @@ svg { display: block; }
    Cards are 4 of 12 columns (4 of 6 on phones) and snap to the grid. */
 .more { display: flex; flex-direction: column; gap: var(--gap); }
 .slider {
+  position: relative;
   --span: 4;
   --card: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * var(--span) + (var(--span) - 1) * var(--gap));
   display: flex;
@@ -316,8 +317,13 @@ svg { display: block; }
   white-space: nowrap;
 }
 @media (hover: hover) {
-  .card-link:hover .cursor { opacity: 1; }
+  .card:hover .cursor { opacity: 1; }
+  .card:not(.case):hover .media { background: var(--chalk); }
+  .card:hover .sub { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 2px; }
 }
+/* Pressing a project gives a small push-in */
+.card .media { transition: transform 0.25s ease, background-color 0.3s ease; }
+.card:active .media { transform: scale(0.985); }
 
 /* ---------- Site / Ticker ---------- */
 .ticker {
@@ -400,11 +406,9 @@ svg { display: block; }
 .quote { color: var(--black); }
 .quote .dot { color: var(--red); }
 
-/* App screens: a plain grid you scroll past, 3 of 12 columns (3 of 6 on phones) */
-.app { display: flex; flex-direction: column; gap: var(--gap); }
-.screens { list-style: none; margin: 0; padding: 0; row-gap: var(--gap-lg); }
-.screens figure { display: flex; flex-direction: column; gap: 12px; }
-.screens img { display: block; width: 100%; height: auto; aspect-ratio: 393 / 852; border-radius: 18px; background: var(--chalk); }
-@media (max-width: 767px) { .screens .span-3 { grid-column: span 3; } }
-.app .rows { margin-top: var(--gap); }
+/* Gallery Slider with phone screens: 3 of 12 columns (4 of 6 on phones) */
+.slider.screens { --span: 3; }
+.slider.screens img { display: block; width: 100%; height: auto; aspect-ratio: 393 / 852; border-radius: 18px; background: var(--chalk); }
+@media (max-width: 767px) { .slider.screens { --span: 4; } }
+.more .rows { margin-top: var(--gap); }
 
