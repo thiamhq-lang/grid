@@ -334,7 +334,8 @@ svg { display: block; }
   font-size: var(--t-link-l); line-height: 1.1;
 }
 .ticker-track { display: inline-flex; align-items: center; gap: 0.6em; padding-right: 0.6em; }
-.ticker i { font-style: normal; color: var(--green); }
+.ticker { color: var(--green); }
+.ticker i { font-style: normal; color: var(--red); }
 
 /* ---------- Custom cursor (mouse only, added by JS) ---------- */
 .dot-cursor { display: none; }
@@ -343,11 +344,11 @@ svg { display: block; }
   .dot-cursor {
     display: block; position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
     width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
-    background: #fff; mix-blend-mode: difference;
+    background: var(--green); border: 1.5px solid var(--green);
     transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0);
     transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, opacity 0.2s ease;
   }
-  .dot-cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+  .dot-cursor.big { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: transparent; }
   .dot-cursor.hide { opacity: 0; }
 }
 
@@ -391,6 +392,7 @@ svg { display: block; }
 }
 .case-hero .intro { margin-bottom: var(--gap-lg); }
 .case-hero .name { font-size: var(--t-display); }
+.case-hero .statement, .stack .statement { color: var(--green); }
 .back:hover { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--green); }
 @media (max-width: 767px) {
   .case-hero .intro .i1 { display: block; grid-column: 1 / -1; margin-bottom: var(--gap); }
