@@ -237,7 +237,7 @@ svg { display: block; }
   gap: var(--gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
 }
 .slider::-webkit-scrollbar { display: none; }
@@ -319,12 +319,6 @@ svg { display: block; }
   .card-link:hover .cursor { opacity: 1; }
 }
 
-/* ---------- Site / Process ---------- */
-.process { display: flex; flex-direction: column; gap: var(--gap); }
-.steps { list-style: none; margin: 0; padding: 0; row-gap: var(--gap); }
-.steps li { padding-top: 16px; border-top: 1px solid var(--line); }
-@media (min-width: 768px) and (max-width: 1023px) { .steps .span-3 { grid-column: span 6; } }
-
 /* ---------- Site / Ticker ---------- */
 .ticker {
   overflow: hidden; white-space: nowrap;
@@ -392,7 +386,7 @@ svg { display: block; }
 /* ==========================================================================
    Case study page (work/*.html)
    Built from the same blocks: Site / Nav, Gallery Slider, Link Row, Contact.
-   New blocks: Site / Case Header, Site / Table (testing).
+   New block: Site / Case Header.
    ========================================================================== */
 .case-hero {
   display: flex; flex-direction: column; gap: var(--gap);
@@ -416,15 +410,6 @@ svg { display: block; }
 .stack .muted { max-width: 60ch; }
 .quote { color: var(--black); }
 .quote .dot { color: var(--red); }
-
-/* Site / Table: each row is a 12-col grid, cells span 4 + 4 + 4 */
-.tbl { margin-top: var(--gap-lg); border-bottom: 1px solid var(--line); }
-.tbl .tr { row-gap: 6px; padding-block: 20px; border-top: 1px solid var(--line); }
-.tbl .head { padding-block: 12px; color: var(--fg-2); }
-@media (max-width: 767px) {
-  .tbl .head { display: none; }
-  .tbl [data-pre]::before { content: attr(data-pre) ": "; color: var(--green); }
-}
 
 /* Gallery Slider with phone screens: 3 of 12 columns (4 of 6 on phones) */
 .slider.screens { --span: 3; }

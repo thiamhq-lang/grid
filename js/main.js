@@ -49,29 +49,42 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step() }); }
     });
 
-    // Mouse: click and drag the slider like a phone swipe, then snap to the nearest card.
+    // Snap to the nearest card after a drag or wheel gesture.
+    const settle = () => { track.classList.remove('dragging'); const s = step(); track.scrollTo({ left: Math.round(track.scrollLeft / s) * s }); };
+
+    // Mouse: click and drag the slider like a phone swipe.
     let down = false; let moved = false; let startX = 0; let startLeft = 0;
     track.querySelectorAll('img').forEach((img) => { img.draggable = false; });
     track.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      e.preventDefault();
       down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+      track.setPointerCapture(e.pointerId);
     });
-    window.addEventListener('pointermove', (e) => {
+    track.addEventListener('pointermove', (e) => {
       if (!down) return;
       const dx = e.clientX - startX;
       if (!moved && Math.abs(dx) > 4) { moved = true; track.classList.add('dragging'); }
       if (moved) track.scrollLeft = startLeft - dx;
     });
-    window.addEventListener('pointerup', () => {
-      if (!down) return;
-      down = false;
-      if (!moved) return;
-      track.classList.remove('dragging');
-      const s = step();
-      track.scrollTo({ left: Math.round(track.scrollLeft / s) * s });
-    });
+    const end = () => { if (!down) return; down = false; if (moved) settle(); };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
     // A drag shouldn't count as a click
     track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+    // Scrolling up/down over the slider moves it sideways; at either end the page scrolls as normal.
+    let idle = 0;
+    track.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      const max = track.scrollWidth - track.clientWidth;
+      if ((e.deltaY > 0 && track.scrollLeft >= max - 1) || (e.deltaY < 0 && track.scrollLeft <= 1)) return;
+      e.preventDefault();
+      track.classList.add('dragging');
+      track.scrollLeft += e.deltaY;
+      clearTimeout(idle);
+      idle = setTimeout(settle, 140);
+    }, { passive: false });
 
     let frame = 0;
     track.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }, { passive: true });
