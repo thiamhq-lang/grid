@@ -19,7 +19,7 @@ Portfolio website for Nabeela Mohamed (digital design student, Yrgo). Plain HTML
 - Colours: off-white `#F6F4F0` background, black `#111111` text, secondary text 62% black, borders 18% black.
   Placeholders: stone `#D3D1CC`, slate `#C9C5BE`, chalk `#E8E5DF`.
   Accents, kept small: dark red `#6E1414` for the full stops, ’26 and the ticker stars; dark green `#1E3A2F` for the
-  ( section ) labels, the ticker text, the cursor dot, case subtitles, hover labels/underlines, link arrows on hover, focus outlines.
+  ( section ) labels, the ticker text, case subtitles, hover labels/underlines, link arrows on hover, focus outlines.
   Everything sits on off-white (no black or coloured sections). Placeholders stay grey. No big red or green blocks.
 - Breakpoint: desktop ≥ 768px (12 cols, margin 32, gap 32, gap-lg 80, section 120);
   mobile < 768px (6 cols, margin 16, gap 16, gap-lg 40, section 72).

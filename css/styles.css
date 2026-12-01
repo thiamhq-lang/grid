@@ -344,11 +344,11 @@ svg { display: block; }
   .dot-cursor {
     display: block; position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
     width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
-    background: var(--green); border: 1.5px solid var(--green);
+    background: #fff; mix-blend-mode: difference;
     transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0);
     transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, opacity 0.2s ease;
   }
-  .dot-cursor.big { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: transparent; }
+  .dot-cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
   .dot-cursor.hide { opacity: 0; }
 }
 
