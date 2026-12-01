@@ -321,9 +321,51 @@ svg { display: block; }
 @media (max-width: 1023px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px)  { .steps { grid-template-columns: 1fr; } }
 
+/* ---------- Site / Ticker ---------- */
+.ticker {
+  overflow: hidden; white-space: nowrap;
+  border-block: 1px solid var(--line);
+  padding-block: 18px;
+  font-size: var(--t-link-l); line-height: 1.1;
+}
+.ticker-track { display: inline-flex; align-items: center; gap: 0.6em; padding-right: 0.6em; }
+.ticker i { font-style: normal; color: var(--red); font-size: 0.8em; }
+
+/* ---------- Custom cursor (mouse only, added by JS) ---------- */
+.dot-cursor { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+  .dot-cursor {
+    display: block; position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
+    width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+    background: #fff; mix-blend-mode: difference;
+    transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0);
+    transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, opacity 0.2s ease;
+  }
+  .dot-cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+  .dot-cursor.hide { opacity: 0; }
+}
+
 /* ---------- Motion (only if the visitor hasn't asked for less) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  /* Ticker scrolls forever; pauses on hover */
+  .ticker-track { animation: ticker 28s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+  /* Hero: letter by letter (JS splits the words), then the red dot drops in */
+  .name.split .line > span { animation: none; }
+  .name .char { display: inline-block; animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 35ms); }
+  .name.split .dot { display: inline-block; animation: drop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both; animation-delay: calc(var(--n, 16) * 35ms + 0.2s); }
+  @keyframes drop { from { transform: translateY(-110%); } }
+  /* Project images uncover like a curtain */
+  .js .card[data-reveal] { opacity: 1; transform: none; }
+  .js .card[data-reveal] .media { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s cubic-bezier(0.7, 0, 0.2, 1); }
+  .js .card[data-reveal].in .media { clip-path: inset(0 0 0 0); }
+  .js .card[data-reveal] .meta { opacity: 0; transition: opacity 0.6s ease 0.5s; }
+  .js .card[data-reveal].in .meta { opacity: 1; }
+  .js .cover[data-reveal] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); transition: clip-path 1.2s cubic-bezier(0.7, 0, 0.2, 1); }
+  .js .cover[data-reveal].in { clip-path: inset(0 0 0 0); }
   /* Hero lines rise into view on load */
   .name .line > span { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .name .line:nth-child(2) > span { animation-delay: 0.12s; }
@@ -359,6 +401,7 @@ svg { display: block; }
   .case-hero .intro .i1 { display: block; grid-column: 1 / -1; margin-bottom: var(--gap); }
   .case-hero .intro .i3 { order: 0; text-align: right; }
 }
+.cover { display: block; }
 .cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 @media (max-width: 767px) { .cover img { aspect-ratio: 4 / 3; } }
 .facts { margin-top: var(--gap); padding-top: var(--gap); border-top: 1px solid var(--line); }

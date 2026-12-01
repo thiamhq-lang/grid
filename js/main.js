@@ -108,6 +108,73 @@
     });
   });
 
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Hero: split the words into letters so they rise one by one ----------
+  const name = document.querySelector('.name');
+  if (name && !calm) {
+    name.setAttribute('aria-label', name.textContent.replace(/\s+/g, ' ').trim());
+    let i = 0;
+    name.querySelectorAll('.line > span').forEach((word) => {
+      [...word.childNodes].forEach((node) => {
+        if (node.nodeType !== Node.TEXT_NODE) return;
+        const frag = document.createDocumentFragment();
+        [...node.textContent].forEach((ch) => {
+          const s = document.createElement('span');
+          s.className = 'char'; s.textContent = ch; s.style.setProperty('--i', i++);
+          frag.appendChild(s);
+        });
+        node.replaceWith(frag);
+      });
+      word.setAttribute('aria-hidden', 'true');
+    });
+    name.style.setProperty('--n', i);
+    name.classList.add('split');
+  }
+
+  // ---------- Custom cursor: a dot that grows over links ----------
+  if (!calm && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const dot = document.createElement('div');
+    dot.className = 'dot-cursor';
+    dot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(dot);
+    document.documentElement.classList.add('has-cursor');
+    window.addEventListener('pointermove', (e) => {
+      dot.style.setProperty('--cx', `${e.clientX}px`);
+      dot.style.setProperty('--cy', `${e.clientY}px`);
+      const t = e.target;
+      dot.classList.toggle('hide', !!t.closest('[data-cursor]'));
+      dot.classList.toggle('big', !!t.closest('a, button, .slider'));
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => dot.classList.add('hide'));
+  }
+
+  // ---------- Scramble the mono link text on hover ----------
+  if (!calm) {
+    const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/*+=<>';
+    const scramble = (el) => {
+      if (el.dataset.busy) return;
+      const text = el.dataset.text || (el.dataset.text = el.textContent);
+      el.dataset.busy = '1';
+      let frame = 0;
+      const total = text.length * 2 + 6;
+      const run = () => {
+        el.textContent = [...text].map((ch, k) => {
+          if (ch === ' ' || k < (frame - 6) / 2) return ch;
+          return glyphs[Math.floor(Math.random() * glyphs.length)];
+        }).join('');
+        if (++frame <= total) requestAnimationFrame(run);
+        else { el.textContent = text; delete el.dataset.busy; }
+      };
+      run();
+    };
+    document.querySelectorAll('.links a, .bar > a.label, .rows a > span, .foot a, .back').forEach((el) => {
+      if (el.tagName === 'A') el.setAttribute('aria-label', el.textContent);
+      const target = el.matches('.rows a > span') ? el.parentElement : el;
+      target.addEventListener('mouseenter', () => scramble(el));
+    });
+  }
+
   // ---------- Year in the footer ----------
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
