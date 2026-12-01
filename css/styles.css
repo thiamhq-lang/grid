@@ -411,8 +411,11 @@ svg { display: block; }
 .quote { color: var(--black); }
 .quote .dot { color: var(--red); }
 
-/* Gallery Slider with phone screens: 3 of 12 columns (4 of 6 on phones) */
-.slider.screens { --span: 3; }
-.slider.screens img { display: block; width: 100%; height: auto; aspect-ratio: 393 / 852; border-radius: 18px; background: var(--chalk); }
-@media (max-width: 767px) { .slider.screens { --span: 4; } }
-.more .rows { margin-top: var(--gap); }
+/* App screens: a plain grid you scroll past, 3 of 12 columns (3 of 6 on phones) */
+.app { display: flex; flex-direction: column; gap: var(--gap); }
+.screens { list-style: none; margin: 0; padding: 0; row-gap: var(--gap-lg); }
+.screens figure { display: flex; flex-direction: column; gap: 12px; }
+.screens img { display: block; width: 100%; height: auto; aspect-ratio: 393 / 852; border-radius: 18px; background: var(--chalk); }
+@media (max-width: 767px) { .screens .span-3 { grid-column: span 3; } }
+.app .rows { margin-top: var(--gap); }
+
