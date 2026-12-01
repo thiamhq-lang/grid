@@ -32,6 +32,8 @@
   --fg-2: rgba(17, 17, 17, 0.62);   /* text/secondary */
   --line: rgba(17, 17, 17, 0.18);   /* border/primary */
   --fg-3: rgba(17, 17, 17, 0.3);    /* greyed-out slider arrow (30% in Figma) */
+  --glass: rgba(246, 244, 240, 0.28);      /* see-through off-white for the hover label */
+  --glass-line: rgba(246, 244, 240, 0.45); /* its hairline edge */
 
   /* Text styles: Satoshi for headings, DM Mono for everything else */
   --font-head: "Satoshi", "Helvetica Neue", Arial, sans-serif;
@@ -313,7 +315,9 @@ svg { display: block; }
 /* "View case" label: follows the cursor on devices that can hover */
 .cursor {
   position: absolute; left: 0; top: 0; pointer-events: none;
-  padding: 8px 12px; background: var(--white); color: var(--green);
+  padding: 8px 12px; background: var(--glass); color: var(--white);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-line);
   opacity: 0; transform: translate(var(--x, 50%), var(--y, 50%)) translate(-50%, -50%);
   white-space: nowrap;
 }
