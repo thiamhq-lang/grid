@@ -333,7 +333,7 @@ svg { display: block; }
   font-size: var(--t-link-l); line-height: 1.1;
 }
 .ticker-track { display: inline-flex; align-items: center; gap: 0.6em; padding-right: 0.6em; }
-.ticker i { font-style: normal; color: var(--red); font-size: 0.8em; }
+.ticker i { font-style: normal; color: var(--red); }
 
 /* ---------- Custom cursor (mouse only, added by JS) ---------- */
 .dot-cursor { display: none; }
