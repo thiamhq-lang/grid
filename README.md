@@ -20,11 +20,14 @@ Every section of the page is a component in **Design Foundations › Website blo
 | Figma component | Code |
 |---|---|
 | Site / Nav | `.nav` (phone: Menu button + full-screen menu) |
-| Site / Hero | `.hero`, `.name` |
-| Site / Selected Work + Project Card | `.work`, `.card` |
+| Site / Hero | `.hero`, `.name` (letters rise in, live Gothenburg clock) |
+| Site / Ticker | `.ticker` |
+| Site / Selected Work + Project Card | `.work`, `.card` (Verge links to its case page) |
+| Site / Process | `.process`, `.steps` (4 × `.span-3`) |
 | Site / More Work + Slider Card + Slider controls | `.more`, `.slider`, `#arrow_back`, `#arrow_forward` |
 | Site / About | `.about` |
 | Site / Contact + Link Row | `.contact`, `.rows` |
+| Website - Verge case (desktop/mobile) | `work/verge.html`: `.case-hero`, `.cover`, `.facts`, `.slider.screens`, `.tbl` |
 
 The CSS custom properties at the top of `css/styles.css` mirror the Figma variables (Color and Responsive collections), and the type matches the `Site/*` text styles.
 
@@ -49,6 +52,7 @@ The project blocks are colour placeholders. To add a project:
 
 ## Still to do
 
-- Project images and names.
+- Paste the Verge cover and screens into the Figma placeholders (images can't be copied between Figma files automatically).
+- Images and names for the other three projects.
 - A portrait photo and real experience in About.
 - Real email, LinkedIn and Instagram links.
