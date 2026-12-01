@@ -51,12 +51,12 @@
       <div class="intro grid label">
         <p class="i1 muted">Portfolio<br>2026</p>
         <p class="i2">Motion, UI and<br>UX design</p>
-        <p class="i3">Based in<br>Gothenburg</p>
+        <p class="i3">Based in Gothenburg<br><span class="clock" data-clock aria-label="Local time in Gothenburg">CET</span></p>
       </div>
       <div class="hero-bottom">
         <h1 class="name">
-          <span class="line">digital</span>
-          <span class="line">designer<span class="dot">.</span></span>
+          <span class="line"><span>digital</span></span>
+          <span class="line"><span>designer<span class="dot">.</span></span></span>
         </h1>
         <p class="sub">Nabeela Mohamed</p>
       </div>
@@ -70,23 +70,48 @@
       </div>
 
       <div class="projects grid">
-        <article class="card span-7">
-          <div class="media stone" role="img" aria-label="Image coming soon"></div>
-          <div class="meta"><h3 class="sub">Project name</h3><p class="label muted">Motion design</p></div>
+        <article class="card span-7 case" data-reveal>
+          <a class="card-link" href="work/verge.html">
+            <div class="media" data-cursor>
+              <picture>
+                <source type="image/webp" srcset="images/verge-cover-600.webp 600w, images/verge-cover-1200.webp 1200w, images/verge-cover-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 58vw">
+                <img src="images/verge-cover-1200.jpg" srcset="images/verge-cover-600.jpg 600w, images/verge-cover-1200.jpg 1200w, images/verge-cover-1600.jpg 1600w" sizes="(max-width: 767px) 100vw, 58vw" width="1600" height="960" alt="The white cliffs of Dover at sunset, someone in a black jacket looking out over the sea." loading="lazy" decoding="async">
+              </picture>
+              <span class="cursor label" aria-hidden="true">View case →</span>
+            </div>
+            <div class="meta"><h3 class="sub">Verge</h3><p class="label muted">UX, UI, prototype</p></div>
+          </a>
         </article>
-        <article class="card span-5">
+        <article class="card span-5" data-reveal>
           <div class="media slate" role="img" aria-label="Image coming soon"></div>
           <div class="meta"><h3 class="sub">Project name</h3><p class="label muted">UI design</p></div>
         </article>
-        <article class="card span-5">
+        <article class="card span-5" data-reveal>
           <div class="media slate" role="img" aria-label="Image coming soon"></div>
           <div class="meta"><h3 class="sub">Project name</h3><p class="label muted">UX design</p></div>
         </article>
-        <article class="card span-7">
+        <article class="card span-7" data-reveal>
           <div class="media stone" role="img" aria-label="Image coming soon"></div>
           <div class="meta"><h3 class="sub">Project name</h3><p class="label muted">Graphic design</p></div>
         </article>
       </div>
+    </section>
+
+    <!-- Site / Process -->
+    <section class="process wrap section" id="process" aria-labelledby="process-title">
+      <div class="grid row" data-reveal>
+        <h2 class="label tag span-4" id="process-title">( Process )</h2>
+        <p class="statement span-8">I design it myself, then use Claude to try more directions than I’d have time for. I test with real people, and I make the call.</p>
+      </div>
+      <ol class="steps" role="list">
+        <li data-reveal><h3 class="sub">I build it</h3><p class="muted">Wireframes, screens and components, made by hand in Figma.</p></li>
+        <li data-reveal><h3 class="sub">I ask Claude</h3><p class="muted">For colours, fonts and layouts to react to, and help with the harder prototype bits.</p></li>
+        <li data-reveal><h3 class="sub">I test it</h3><p class="muted">With real people. Anisa went through Verge on her phone, screen by screen.</p></li>
+        <li data-reveal><h3 class="sub">I decide</h3><p class="muted">Most AI ideas got binned. The made-up persona became a real friend. Green lost to blue.</p></li>
+      </ol>
+      <nav class="rows" aria-label="Process">
+        <a href="work/verge.html#claude"><span>See it in the Verge case</span><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M0 4h21M17.5 .5 21.25 4 17.5 7.5"/></svg></a>
+      </nav>
     </section>
 
     <!-- Site / More Work (Gallery Slider + Slider controls) -->

@@ -228,7 +228,8 @@ svg { display: block; }
    Cards are 4 of 12 columns (4 of 6 on phones) and snap to the grid. */
 .more { display: flex; flex-direction: column; gap: var(--gap); }
 .slider {
-  --card: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 4 + 3 * var(--gap));
+  --span: 4;
+  --card: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * var(--span) + (var(--span) - 1) * var(--gap));
   display: flex;
   gap: var(--gap);
   overflow-x: auto;
@@ -253,7 +254,6 @@ svg { display: block; }
 /* Greyed out at the ends. aria-disabled (not disabled) keeps keyboard focus on the button. */
 .controls button[aria-disabled="true"] { color: var(--fg-3); cursor: default; }
 @media (max-width: 767px) {
-  .slider { --card: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 4 + 3 * var(--gap)); }
   .controls { display: none; } /* phones: swipe, or tap the outer edges */
 }
 
@@ -286,9 +286,54 @@ svg { display: block; }
   .foot { flex-direction: column; }
 }
 
+/* ---------- Hero extras: live clock ---------- */
+.clock { color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.name .line { overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.name .line > span { display: inline-block; }
+
+/* ---------- Case card (a project with a real image + case page) ---------- */
+.card-link { display: flex; flex-direction: column; gap: 16px; }
+.card .media { position: relative; overflow: hidden; }
+.card .media picture, .card .media img { display: block; width: 100%; height: 100%; }
+.card .media img { object-fit: cover; }
+.card-link:hover .sub { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 2px; }
+.card-link:focus-visible { outline-offset: 8px; }
+/* "View case" label: follows the cursor on devices that can hover */
+.cursor {
+  position: absolute; left: 0; top: 0; pointer-events: none;
+  padding: 8px 12px; background: var(--white); color: var(--black);
+  opacity: 0; transform: translate(var(--x, 50%), var(--y, 50%)) translate(-50%, -50%);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .card-link:hover .cursor { opacity: 1; }
+}
+
+/* ---------- Site / Process ---------- */
+.process .row { row-gap: var(--gap); }
+.steps {
+  list-style: none; margin: var(--gap-lg) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap);
+}
+.steps li { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.steps p { font-size: 14px; line-height: 1.55; }
+.process .rows { margin-top: var(--gap-lg); }
+@media (max-width: 1023px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px)  { .steps { grid-template-columns: 1fr; } }
+
 /* ---------- Motion (only if the visitor hasn't asked for less) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  /* Hero lines rise into view on load */
+  .name .line > span { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .name .line:nth-child(2) > span { animation-delay: 0.12s; }
+  @keyframes rise { from { transform: translateY(110%); } }
+  /* Blocks fade up as they scroll in (only when JS is on to reveal them) */
+  .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+  .card .media img { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .card-link:hover .media img { transform: scale(1.04); }
+  .cursor { transition: opacity 0.2s ease; }
   .slider { scroll-behavior: smooth; }
   .rows svg, .controls button { transition: transform 0.3s ease; }
   .rows a:hover svg { transform: translateX(8px); }
@@ -297,3 +342,63 @@ svg { display: block; }
     #arrow_forward:not([aria-disabled="true"]):hover { transform: translateX(6px); }
   }
 }
+
+/* ==========================================================================
+   Case study page (work/*.html)
+   Built from the same blocks: Site / Nav, Gallery Slider, Link Row, Contact.
+   New blocks: Site / Case Header, Site / Table (UX statement, Claude log, testing, time log).
+   ========================================================================== */
+.case-hero {
+  display: flex; flex-direction: column; gap: var(--gap);
+  padding-top: var(--gap-lg); padding-bottom: var(--gap-lg);
+}
+.case-hero .intro { margin-bottom: var(--gap-lg); }
+.case-hero .name { font-size: var(--t-display); }
+.back:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 767px) {
+  .case-hero .intro .i1 { display: block; grid-column: 1 / -1; margin-bottom: var(--gap); }
+  .case-hero .intro .i3 { order: 0; text-align: right; }
+}
+.cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 767px) { .cover img { aspect-ratio: 4 / 3; } }
+.facts { margin-top: var(--gap); padding-top: var(--gap); border-top: 1px solid var(--line); }
+.stack { display: flex; flex-direction: column; gap: var(--gap); }
+.stack .muted { max-width: 60ch; }
+.quote { color: var(--black); }
+.quote .dot { color: var(--red); }
+
+/* Site / Table: label column (4 of 12) + content (8 of 12) */
+.tbl { margin-top: var(--gap-lg); border-bottom: 1px solid var(--line); }
+.tbl .tr {
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gap); row-gap: 6px;
+  padding-block: 20px; border-top: 1px solid var(--line);
+}
+.tbl .tr > :first-child { grid-column: span 4; padding-top: 0.2em; }
+.tbl .tr > :last-child { grid-column: span 8; }
+.tbl dd { margin: 0; }
+/* three columns: topic 4 / asked 4 / decided 4 */
+.tbl.three .tr > :nth-child(2) { grid-column: span 4; color: var(--fg-2); }
+.tbl.three .tr > :last-child { grid-column: span 4; }
+.tbl .head { padding-block: 12px; }
+.tbl .head > * { padding-top: 0; color: var(--fg-2); }
+/* time log: date 4 / what 6 / hours 2 */
+.tbl.log .tr > :nth-child(2) { grid-column: span 6; }
+.tbl.log .tr > :last-child { grid-column: span 2; text-align: right; font-variant-numeric: tabular-nums; }
+.tbl.log .total { padding-block: 28px; }
+@media (max-width: 767px) {
+  .tbl .tr > :first-child, .tbl .tr > :last-child,
+  .tbl.three .tr > :nth-child(2), .tbl.log .tr > :nth-child(2) { grid-column: 1 / -1; }
+  .tbl .head { display: none; }
+  .tbl.three .tr > :nth-child(2)::before { content: var(--a, "Asked: "); }
+  .tbl.three .tr > :last-child::before { content: var(--b, "Decided: "); color: var(--green); }
+  .tbl.log .tr > :nth-child(2) { grid-column: span 4; }
+  .tbl.log .tr > :last-child { grid-column: span 2; }
+  .tbl.log .total > :nth-child(2) { display: none; }
+  .tbl.log .total > :first-child { grid-column: span 4; }
+}
+
+/* Gallery Slider with phone screens: 3 of 12 columns (4 of 6 on phones) */
+.slider.screens { --span: 3; }
+.slider.screens img { display: block; width: 100%; height: auto; aspect-ratio: 393 / 852; border-radius: 18px; background: var(--chalk); }
+@media (max-width: 767px) { .slider.screens { --span: 4; } }
+.more .rows { margin-top: var(--gap); }

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verge, a case study by Nabeela Mohamed</title>
+  <meta name="description" content="Verge: an app that invites young city people out to the countryside. UX, UI and prototype by Nabeela Mohamed, made with Figma and Claude.">
+  <meta name="theme-color" content="#f6f4f0">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900&amp;display=swap">
+  <link rel="preload" href="../fonts/dm-mono-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Site / Nav -->
+  <header class="nav" id="top">
+    <div class="wrap">
+      <div class="bar">
+        <a class="label" href="../">Nabeela Mohamed</a>
+        <nav class="links label" aria-label="Main">
+          <a href="../#work">Work</a>
+          <a href="../#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="menu-btn label" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="menu-top">
+      <span class="label">Nabeela Mohamed</span>
+      <button class="label" id="menu-close" type="button">Close</button>
+    </div>
+    <nav aria-label="Main, phone">
+      <a href="../#work">work</a>
+      <a href="../#about">about</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- Site / Case Header -->
+    <section class="case-hero wrap" aria-label="Introduction">
+      <div class="intro grid label">
+        <p class="i1"><a class="back" href="../#work">← All work</a></p>
+        <p class="i2">Case study<br>UX, UI, prototype</p>
+        <p class="i3">October<br>2026</p>
+      </div>
+      <h1 class="name"><span class="line"><span>verge<span class="dot">.</span></span></span></h1>
+      <p class="statement">the edge of somewhere new.</p>
+    </section>
+
+    <div class="wrap">
+      <picture class="cover">
+        <source type="image/webp" srcset="../images/verge-cover-600.webp 600w, ../images/verge-cover-1200.webp 1200w, ../images/verge-cover-1600.webp 1600w" sizes="100vw">
+        <img src="../images/verge-cover-1200.jpg" srcset="../images/verge-cover-600.jpg 600w, ../images/verge-cover-1200.jpg 1200w, ../images/verge-cover-1600.jpg 1600w" sizes="100vw" width="1600" height="960" alt="The white cliffs of Dover at sunset, someone in a black jacket looking out over the sea." fetchpriority="high">
+      </picture>
+
+      <dl class="lists facts label">
+        <div><dt>Brief</dt><dd>UN Global Goal 11.a</dd><dd>Link city and countryside</dd></div>
+        <div><dt>My role</dt><dd>Research, UX, UI</dd><dd>Prototype, testing</dd></div>
+        <div><dt>Time</dt><dd>Oct 2026</dd><dd>About 38 hours</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd><dd>Claude</dd></div>
+      </dl>
+    </div>
+
+    <!-- The problem -->
+    <section class="wrap section" aria-labelledby="problem-title">
+      <div class="grid row" data-reveal>
+        <h2 class="label tag span-4" id="problem-title">( The problem )</h2>
+        <div class="span-8 stack">
+          <p class="statement">Loads of young people in English cities hardly ever go to the countryside. They don’t know where they’re allowed, how to get there without a car, or if they’d even feel welcome.</p>
+          <p class="muted">Only about 8% of England has a legal right to roam. UN goal 11.a asks for better links between cities and the countryside around them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The idea -->
+    <section class="wrap section" aria-labelledby="idea-title">
+      <div class="grid row" data-reveal>
+        <h2 class="label tag span-4" id="idea-title">( The idea )</h2>
+        <div class="span-8 stack">
+          <p class="heading quote">invited, not just allowed<span class="dot">.</span></p>
+          <p class="muted">In Verge a real local host writes to you. Maureen runs a little café on the cliff path in Dover. She invites you for a day by the sea, the app plans it without a car, and she asks one small favour, only if you fancy it: a 15-minute litter pick.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- UX statement -->
+    <section class="wrap section" aria-labelledby="ux-title">
+      <h2 class="label tag" id="ux-title">( UX statement )</h2>
+      <dl class="tbl">
+        <div class="tr" data-reveal><dt class="label muted">People like</dt><dd>18 to 25 year olds in London and other English cities who barely go to the countryside. Like Anisa.</dd></div>
+        <div class="tr" data-reveal><dt class="label muted">Have trouble with</dt><dd>Knowing where to go, getting there without a car, what to expect, and if they’ll feel welcome.</dd></div>
+        <div class="tr" data-reveal><dt class="label muted">Resolved by</dt><dd>A personal invite from a local host, a car-free plan, and an optional small act like a litter pick.</dd></div>
+        <div class="tr" data-reveal><dt class="label muted">We know we’re right when</dt><dd>People actually say yes and go, feel more confident after, and hosts get new visitors.</dd></div>
+        <div class="tr" data-reveal><dt class="label muted">Measured by</dt><dd>Invites opened vs accepted. Confidence before vs after. First visits done. Hosts signing up. Litter picks done.</dd></div>
+      </dl>
+    </section>
+
+    <!-- The app: screens in the Gallery Slider -->
+    <section class="more wrap section" aria-labelledby="app-title">
+      <h2 class="label tag" id="app-title">( The app )</h2>
+      <div class="slider screens" id="slider" tabindex="0" role="region" aria-label="App screens. Use the arrow keys to scroll.">
+        <figure class="slide"><picture><source type="image/webp" srcset="../images/verge-screen-welcome-393.webp"><img src="../images/verge-screen-welcome-393.jpg" width="393" height="852" alt="Verge app screen: Welcome." loading="lazy" decoding="async"></picture><figcaption class="label">Welcome</figcaption></figure>
+        <figure class="slide"><picture><source type="image/webp" srcset="../images/verge-screen-quiz-393.webp"><img src="../images/verge-screen-quiz-393.jpg" width="393" height="852" alt="Verge app screen: How far will you go." loading="lazy" decoding="async"></picture><figcaption class="label">How far will you go</figcaption></figure>
+        <figure class="slide"><picture><source type="image/webp" srcset="../images/verge-screen-envelope-393.webp"><img src="../images/verge-screen-envelope-393.jpg" width="393" height="852" alt="Verge app screen: Someone’s written to you." loading="lazy" decoding="async"></picture><figcaption class="label">Someone’s written to you</figcaption></figure>
+        <figure class="slide"><picture><source type="image/webp" srcset="../images/verge-screen-letter-393.webp"><img src="../images/verge-screen-letter-393.jpg" width="393" height="852" alt="Verge app screen: The letter from Maureen." loading="lazy" decoding="async"></picture><figcaption class="label">The letter from Maureen</figcaption></figure>
+        <figure class="slide"><picture><source type="image/webp" srcset="../images/verge-screen-maureens-ask-393.webp"><img src="../images/verge-screen-maureens-ask-393.jpg" width="393" height="852" alt="Verge app screen: Maureen’s small ask." loading="lazy" decoding="async"></picture><figcaption class="label">Maureen’s small ask</figcaption></figure>
+        <figure class="slide"><picture><source type="image/webp" srcset="../images/verge-screen-your-day-393.webp"><img src="../images/verge-screen-your-day-393.jpg" width="393" height="852" alt="Verge app screen: Your day, planned car-free." loading="lazy" decoding="async"></picture><figcaption class="label">Your day, planned car-free</figcaption></figure>
+        <figure class="slide"><picture><source type="image/webp" srcset="../images/verge-screen-you-said-yes-393.webp"><img src="../images/verge-screen-you-said-yes-393.jpg" width="393" height="852" alt="Verge app screen: You said yes." loading="lazy" decoding="async"></picture><figcaption class="label">You said yes</figcaption></figure>
+        <figure class="slide"><picture><source type="image/webp" srcset="../images/verge-screen-explore-393.webp"><img src="../images/verge-screen-explore-393.jpg" width="393" height="852" alt="Verge app screen: Explore places and hosts." loading="lazy" decoding="async"></picture><figcaption class="label">Explore places and hosts</figcaption></figure>
+        <figure class="slide"><picture><source type="image/webp" srcset="../images/verge-screen-search-393.webp"><img src="../images/verge-screen-search-393.jpg" width="393" height="852" alt="Verge app screen: Search." loading="lazy" decoding="async"></picture><figcaption class="label">Search</figcaption></figure>
+        <figure class="slide"><picture><source type="image/webp" srcset="../images/verge-screen-wendover-393.webp"><img src="../images/verge-screen-wendover-393.jpg" width="393" height="852" alt="Verge app screen: A place page: Wendover." loading="lazy" decoding="async"></picture><figcaption class="label">A place page: Wendover</figcaption></figure>
+        <figure class="slide"><picture><source type="image/webp" srcset="../images/verge-screen-community-393.webp"><img src="../images/verge-screen-community-393.jpg" width="393" height="852" alt="Verge app screen: Community." loading="lazy" decoding="async"></picture><figcaption class="label">Community</figcaption></figure>
+      </div>
+      <div class="controls">
+        <button type="button" id="arrow_back" aria-label="Previous" aria-controls="slider">
+          <svg viewBox="0 0 22 8" aria-hidden="true"><path d="M22 4H1M4.5 .5.75 4l3.75 3.5"/></svg>
+        </button>
+        <button type="button" id="arrow_forward" aria-label="Next" aria-controls="slider">
+          <svg viewBox="0 0 22 8" aria-hidden="true"><path d="M0 4h21M17.5 .5 21.25 4 17.5 7.5"/></svg>
+        </button>
+      </div>
+      <nav class="rows" aria-label="Prototype links">
+        <a href="https://www.figma.com/proto/iqCvSda9O5khUhUSV2gXYY/Nabeela_Mohamed_FN_Globala_Mal?node-id=375-3&amp;starting-point-node-id=375%3A3" rel="noopener" target="_blank"><span>Try the prototype</span><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M0 4h21M17.5 .5 21.25 4 17.5 7.5"/></svg></a>
+        <a href="https://www.figma.com/slides/jWV9vQRmvyl0hlrVkb4Bil" rel="noopener" target="_blank"><span>See the presentation</span><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M0 4h21M17.5 .5 21.25 4 17.5 7.5"/></svg></a>
+      </nav>
+    </section>
+
+    <!-- Designing with Claude -->
+    <section class="wrap section" id="claude" aria-labelledby="claude-title">
+      <div class="grid row" data-reveal>
+        <h2 class="label tag span-4" id="claude-title">( Designing with Claude )</h2>
+        <div class="span-8 stack">
+          <p class="statement">I built the wireframes, the screens and the components myself, and did most of the prototyping. Then I iterated with Claude to get to the final visual design.</p>
+          <p class="muted">Below is what I asked, and what I decided.</p>
+        </div>
+      </div>
+      <div class="tbl three" role="table" aria-label="What I asked Claude and what I decided">
+        <div class="tr head label muted" role="row"><span role="columnheader">Topic</span><span role="columnheader">I asked Claude</span><span role="columnheader">I decided</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">Ideas</span><span role="cell">To talk through my two ideas with me.</span><span role="cell">Idea 2, getting city people to the countryside, because it fits 11.a better. And I made it feel like an invitation.</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">The twist</span><span role="cell">Nothing. This one was mine.</span><span role="cell">“Invited, not just allowed.” A real host writes to you.</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">Persona</span><span role="cell">To help me write a persona. It gave me Amara.</span><span role="cell">She felt made up. I swapped her for my friend Anisa, with her OK.</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">Look and feel</span><span role="cell">For lots of directions: dark green, lime, a trail logo, different fonts.</span><span role="cell">I binned most of it. I picked the blue from Anisa’s photo, glass, and later Syne.</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">Green version</span><span role="cell">To try everything in green.</span><span role="cell">A friend said it looked like poo. It stayed blue.</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">Explore + community</span><span role="cell">For Explore, a page per place with a host, and Community.</span><span role="cell">It felt like just a quiz that gives you Dover. Now there’s more than one invite.</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">Prototype</span><span role="cell">For help with the harder interactions.</span><span role="cell">I tested every round and sent it back: back buttons not working, a confusing slider, an envelope that looked fake, a letter that wasn’t warm.</span></div>
+      </div>
+    </section>
+
+    <!-- Testing -->
+    <section class="wrap section" aria-labelledby="testing-title">
+      <div class="grid row" data-reveal>
+        <h2 class="label tag span-4" id="testing-title">( Testing )</h2>
+        <div class="span-8 stack">
+          <p class="heading quote">“someone was expecting me<span class="dot">.</span>”</p>
+          <p class="muted">I tested with Anisa, 21, the friend my persona is based on. She went through the prototype on her phone and wrote down what she thought, section by section. The letter was her favourite part.</p>
+        </div>
+      </div>
+      <div class="tbl three" role="table" aria-label="What Anisa said and what I changed" style="--a: 'She said: '; --b: 'I changed: '">
+        <div class="tr head label muted" role="row"><span role="columnheader">Part</span><span role="columnheader">She said</span><span role="columnheader">I changed</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">The letter</span><span role="cell">Who is Maureen, and who else is going?</span><span role="cell">Added a line: Maureen has lived in Dover all her life, and 4 others are coming that day.</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">Your day</span><span role="cell">Helpful, it does the planning. But what about trains, cost and getting back?</span><span role="cell">It now says: direct train from St Pancras, about 1h 05, trains back about every hour.</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">The litter pick</span><span role="cell">Liked that it’s optional. Happy to help for 15 minutes.</span><span role="cell">Kept it optional.</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">After saying yes</span><span role="cell">—</span><span role="cell">Maureen confirms by message. Nothing is booked until she does.</span></div>
+        <div class="tr" role="row" data-reveal><span class="label" role="rowheader">Still to do</span><span role="cell">Wanted the start to say how it works.</span><span role="cell">Ticket prices, and a short “how it works” on the first screen.</span></div>
+      </div>
+    </section>
+
+    <!-- Time log -->
+    <section class="wrap section" aria-labelledby="time-title">
+      <div class="grid row" data-reveal>
+        <h2 class="label tag span-4" id="time-title">( Time log )</h2>
+        <p class="muted span-8">From my sticky notes. * = my best guess, I didn’t write those days down.</p>
+      </div>
+      <div class="tbl log" role="table" aria-label="Time log">
+        <div class="tr" role="row"><span class="label muted" role="cell">Thu 8 Oct</span><span role="cell">Got the brief, started the Figma file</span><span role="cell">2* h</span></div>
+        <div class="tr" role="row"><span class="label muted" role="cell">Mon 12 Oct</span><span role="cell">Choosing a direction</span><span role="cell">2 h</span></div>
+        <div class="tr" role="row"><span class="label muted" role="cell">Tue 13 Oct</span><span role="cell">Ideas and research</span><span role="cell">3 h</span></div>
+        <div class="tr" role="row"><span class="label muted" role="cell">Wed 14 Oct</span><span role="cell">Researching the structure</span><span role="cell">2 h</span></div>
+        <div class="tr" role="row"><span class="label muted" role="cell">Thu 15 Oct</span><span role="cell">Checking with Marie that I’m going the right way</span><span role="cell">3 h</span></div>
+        <div class="tr" role="row"><span class="label muted" role="cell">Sat 17 Oct</span><span role="cell">Reusable buttons, cards, basic components, first screens</span><span role="cell">3* h</span></div>
+        <div class="tr" role="row"><span class="label muted" role="cell">Thu 22 Oct</span><span role="cell">Wireframes and motion in the wireframe prototype</span><span role="cell">3* h</span></div>
+        <div class="tr" role="row"><span class="label muted" role="cell">Fri 23 Oct</span><span role="cell">Visual direction, colours, glass UI, and all the app screens</span><span role="cell">6 h</span></div>
+        <div class="tr" role="row"><span class="label muted" role="cell">Sat 24 Oct</span><span role="cell">App design, letter, explore, places, community</span><span role="cell">5* h</span></div>
+        <div class="tr" role="row"><span class="label muted" role="cell">Sun 25 Oct</span><span role="cell">Fonts, design system, testing page, presentation, demo video</span><span role="cell">6* h</span></div>
+        <div class="tr" role="row"><span class="label muted" role="cell">Mon 26 Oct</span><span role="cell">Testing with Anisa, fixes, Instagram, finishing the slides</span><span role="cell">3* h</span></div>
+        <div class="tr total" role="row"><span class="sub" role="cell">Total</span><span role="cell"></span><span class="sub" role="cell">about 38 h</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site / Contact -->
+  <footer class="contact section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="label tag">( Contact )</p>
+      <h2 class="display" id="contact-title">let’s work<br>together<span class="dot">.</span></h2>
+      <nav class="rows" aria-label="Contact">
+        <a href="../#work"><span>Back to all work</span><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M0 4h21M17.5 .5 21.25 4 17.5 7.5"/></svg></a>
+        <a href="mailto:hello@example.com"><span>Email</span><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M0 4h21M17.5 .5 21.25 4 17.5 7.5"/></svg></a>
+        <a href="https://www.linkedin.com/" rel="noopener"><span>LinkedIn</span><svg viewBox="0 0 22 8" aria-hidden="true"><path d="M0 4h21M17.5 .5 21.25 4 17.5 7.5"/></svg></a>
+      </nav>
+      <div class="foot label">
+        <p>© <span data-year>2026</span> Nabeela Mohamed</p>
+        <p>Gothenburg, Sweden</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
